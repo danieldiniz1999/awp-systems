@@ -489,27 +489,27 @@ function Index() {
           </div>
         </section>
 
-        <section id="faq" className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+        <section id="faq" className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
           <div className="reveal text-center">
             <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Dúvidas frequentes</p>
-            <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Perguntas de quem vive de comércio</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <h2 className="mt-2 text-xl font-black tracking-tight sm:text-3xl">Perguntas de quem vive de comércio</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
               As dúvidas mais comuns sobre PDV, balança, software sob medida e suporte de T.I, respondidas de forma direta.
             </p>
           </div>
-          <div className="mt-10 space-y-3">
+          <div className="mt-6 space-y-2">
             {faqs.map((faq, index) => (
               <div key={faq.q} className="card-premium reveal overflow-hidden !rounded-2xl">
                 <button
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
+                  className="flex w-full items-center justify-between gap-3 p-4 text-left sm:p-5"
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
                   aria-expanded={openFaq === index}
                 >
-                  <span className="text-base font-bold sm:text-lg">{faq.q}</span>
-                  <ChevronDown className={`h-5 w-5 shrink-0 text-cyan-300 transition-transform duration-300 ${openFaq === index ? "rotate-180" : ""}`} />
+                  <span className="text-sm font-bold sm:text-base">{faq.q}</span>
+                  <ChevronDown className={`h-4 w-4 shrink-0 text-cyan-300 transition-transform duration-300 ${openFaq === index ? "rotate-180" : ""}`} />
                 </button>
                 {openFaq === index && (
-                  <p className="px-5 pb-6 leading-relaxed text-slate-300 sm:px-6">{faq.a}</p>
+                  <p className="px-4 pb-5 text-sm leading-relaxed text-slate-300 sm:px-5">{faq.a}</p>
                 )}
               </div>
             ))}
