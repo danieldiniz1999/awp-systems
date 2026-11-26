@@ -186,7 +186,7 @@ function Index() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-cyan-400/15 bg-[#050d1f]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-[72px] sm:px-6">
           <a href="#topo" className="flex items-center gap-3">
-            <img src="/logo.png" alt="AWP Systems" className="h-9 w-auto rounded-md bg-white/95 px-2 py-1 sm:h-11" />
+            <img src="/logo.png" alt="AWP Systems" className="h-9 w-auto sm:h-11" />
           </a>
           <nav className="hidden items-center gap-7 text-sm font-medium text-slate-300 lg:flex">
             <a className="transition hover:text-cyan-300" href="#servicos">Serviços</a>
@@ -230,7 +230,7 @@ function Index() {
       </header>
 
       <main id="topo">
-        <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
+        <section className="relative overflow-hidden pt-24 pb-12 sm:pt-28 sm:pb-16">
           <video
             className="absolute inset-0 h-full w-full object-cover"
             src="/videos/hero.mp4"
@@ -248,7 +248,7 @@ function Index() {
               <p className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-cyan-400/10 px-4 py-1.5 text-xs font-bold tracking-wide text-cyan-200 uppercase sm:text-sm">
                 <Sparkles className="h-4 w-4" /> Software house para o comércio
               </p>
-              <h1 className="mt-6 text-4xl leading-[1.05] font-black tracking-tight sm:text-6xl lg:text-7xl">
+              <h1 className="mt-6 text-3xl leading-[1.08] font-black tracking-tight sm:text-5xl lg:text-6xl">
                 Software que faz o seu comércio <span className="text-gradient">andar sem travar</span>
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-xl">
@@ -270,7 +270,6 @@ function Index() {
                   Ver os serviços <ArrowRight className="h-5 w-5" />
                 </a>
               </div>
-              <p className="mt-5 text-sm text-slate-300">Atendimento direto no WhatsApp: {WHATSAPP_LABEL}</p>
             </div>
           </div>
         </section>
@@ -294,15 +293,15 @@ function Index() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="reveal max-w-3xl">
             <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">O problema</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Se alguma coisa aí trava, o prejuízo aparece no mesmo dia</h2>
+            <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Se alguma coisa aí trava, o prejuízo aparece no mesmo dia</h2>
             <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
               Fila parada no almoço, peso digitado errado, caixa que não fecha, PDV que trava no fim de semana, computador e impressora parados. Quem vive de comércio conhece cada um desses problemas de perto.
             </p>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { icon: Clock, title: "Fila no almoço", text: "Atendimento lento na balança, cliente esperando e mesa vazia enquanto a fila não anda." },
               { icon: Scale, title: "Erro na pesagem", text: "Peso digitado na mão, erro de digitação e valor cobrado diferente do valor pesado." },
@@ -311,28 +310,28 @@ function Index() {
               { icon: Printer, title: "Equipamento parado", text: "Computador, rede ou impressora fora do ar, e ninguém para resolver na hora que precisa." },
               { icon: ShieldCheck, title: "A solução AWP", text: "Balança, PDV, caixa, software sob medida e T.I no mesmo lugar, trabalhando juntos todos os dias." },
             ].map((item) => (
-              <article key={item.title} className="card-premium reveal p-6">
-                <span className="inline-flex rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-400 p-3 text-[#050d1f]"><item.icon className="h-6 w-6" /></span>
-                <h3 className="mt-4 text-xl font-bold">{item.title}</h3>
-                <p className="mt-2 leading-relaxed text-slate-300">{item.text}</p>
+              <article key={item.title} className="card-premium reveal p-4 sm:p-5">
+                <span className="inline-flex rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 p-2.5 text-[#050d1f] shadow-lg shadow-cyan-500/30 ring-1 ring-white/20"><item.icon className="h-5 w-5" /></span>
+                <h3 className="mt-3 text-base font-bold sm:text-lg">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{item.text}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section id="servicos" className="bg-white py-16 text-[#050d1f] sm:py-24">
+        <section id="servicos" className="bg-white py-12 text-[#050d1f] sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="reveal max-w-3xl">
               <p className="text-sm font-bold tracking-widest text-cyan-600 uppercase">Serviços</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Tudo o que o seu comércio precisa, em um só lugar</h2>
+              <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Tudo o que o seu comércio precisa, em um só lugar</h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
                 Cinco serviços que se completam, do software ao suporte, para a operação andar organizada do início ao fim do dia.
               </p>
             </div>
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => (
                 <article key={service.id} className="card-premium card-light reveal group overflow-hidden !bg-white">
-                  <div className="relative h-52 overflow-hidden">
+                  <div className="relative h-44 overflow-hidden">
                     <img src={service.image} alt={service.alt} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                     <span className="absolute top-4 left-4 rounded-full bg-[#050d1f]/85 px-3 py-1.5 text-xs font-bold text-cyan-300 backdrop-blur">
                       AWP Systems
@@ -340,7 +339,7 @@ function Index() {
                   </div>
                   <div className="p-6">
                     <span className="inline-flex rounded-2xl bg-gradient-to-br from-[#0a2540] to-cyan-500 p-3 text-white"><service.icon className="h-6 w-6" /></span>
-                    <h3 className="mt-4 text-2xl leading-tight font-black">{service.title}</h3>
+                    <h3 className="mt-3 text-xl leading-tight font-black">{service.title}</h3>
                     <p className="mt-3 leading-relaxed text-slate-600">{service.text}</p>
                     <ul className="mt-4 space-y-2">
                       {service.points.map((point) => (
@@ -355,7 +354,7 @@ function Index() {
                   </div>
                 </article>
               ))}
-              <article className="card-premium reveal flex flex-col justify-between bg-gradient-to-br from-[#0a2540] via-[#0b3a5c] to-cyan-600 p-6 text-white sm:p-8">
+              <article className="reveal card-cta flex flex-col justify-between p-6 text-white sm:p-8">
                 <div>
                   <Sparkles className="h-8 w-8 text-cyan-300" />
                   <h3 className="mt-4 text-2xl leading-tight font-black sm:text-3xl">Não sabe por onde começar?</h3>
@@ -371,10 +370,10 @@ function Index() {
           </div>
         </section>
 
-        <section id="como-funciona" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+        <section id="como-funciona" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="reveal max-w-3xl">
             <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Como funciona</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Da balança até o caixa, sem digitação e sem erro</h2>
+            <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Da balança até o caixa, sem digitação e sem erro</h2>
             <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
               O fluxo foi desenhado para o horário de pico, quando não dá para parar, conferir papel e digitar peso na mão.
             </p>
@@ -392,8 +391,8 @@ function Index() {
                   <img src="/images/secao-fluxo.jpg" alt="Balança, PDV e impressora de cupom em balcão de restaurante" loading="lazy" className="h-48 w-full object-cover" />
                 )}
                 <div className="p-6">
-                  <span className="text-gradient text-4xl font-black">{step.n}</span>
-                  <h3 className="mt-2 text-2xl font-bold">{step.title}</h3>
+                  <span className="text-gradient text-3xl font-black">{step.n}</span>
+                  <h3 className="mt-2 text-xl font-bold">{step.title}</h3>
                   <p className="mt-2 leading-relaxed text-slate-300">{step.text}</p>
                 </div>
               </article>
@@ -407,14 +406,14 @@ function Index() {
           </figure>
         </section>
 
-        <section className="bg-[#071633] py-16 sm:py-24">
+        <section className="bg-[#071633] py-12 sm:py-16">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
             <div className="reveal overflow-hidden rounded-3xl border border-cyan-400/20 shadow-2xl">
               <img src="/images/secao-sob-medida.jpg" alt="Dashboard de software sob medida com gráficos azuis e ciano" loading="lazy" className="h-full w-full object-cover" />
             </div>
             <div className="reveal">
               <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Software sob medida</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Feito para o seu fluxo, e não o contrário</h2>
+              <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Feito para o seu fluxo, e não o contrário</h2>
               <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
                 A equipe entende a sua operação desde a primeira conversa e entrega uma ferramenta enxuta, rápida e fácil de usar. Sem recurso que ninguém usa, sem tela confusa, sem complicação para a equipe.
               </p>
@@ -432,11 +431,11 @@ function Index() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div className="reveal order-2 lg:order-1">
               <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Serviços de T.I</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Nada parado no meio do movimento</h2>
+              <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Nada parado no meio do movimento</h2>
               <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
                 Computadores, rede e impressoras sempre funcionando. Quando surge qualquer imprevisto no dia a dia, o suporte responde rápido e resolve sem enrolação.
               </p>
@@ -462,27 +461,27 @@ function Index() {
           </div>
         </section>
 
-        <section id="depoimentos" className="bg-white py-16 text-[#050d1f] sm:py-24">
+        <section id="depoimentos" className="bg-white py-12 text-[#050d1f] sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="reveal max-w-3xl">
               <p className="text-sm font-bold tracking-widest text-cyan-600 uppercase">Depoimentos</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Quem usa, conta como ficou a rotina</h2>
+              <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Quem usa, conta como ficou a rotina</h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
                 Restaurante, padaria, loja e comércio, com o PDV, a balança e o suporte de T.I trabalhando juntos.
               </p>
             </div>
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {testimonials.map((item) => (
-                <figure key={item.name} className="card-premium card-light reveal flex flex-col !bg-white p-6 sm:p-7">
+                <figure key={item.name} className="card-premium card-light reveal flex flex-col !bg-white p-4 sm:p-5">
                   <div className="flex gap-1 text-amber-400" aria-label="Avaliação com 5 estrelas">
                     {[0, 1, 2, 3, 4].map((star) => (
                       <Star key={star} className="h-4 w-4 fill-amber-400" />
                     ))}
                   </div>
-                  <blockquote className="mt-4 flex-1 leading-relaxed text-slate-700">“{item.text}”</blockquote>
-                  <figcaption className="mt-6 border-t border-slate-100 pt-4">
-                    <span className="block font-black">{item.name}</span>
-                    <span className="block text-sm font-medium text-cyan-700">{item.tag}</span>
+                  <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-slate-700">“{item.text}”</blockquote>
+                  <figcaption className="mt-4 border-t border-slate-100 pt-3">
+                    <span className="block text-sm font-black">{item.name}</span>
+                    <span className="block text-xs font-medium text-cyan-700">{item.tag}</span>
                   </figcaption>
                 </figure>
               ))}
@@ -490,10 +489,10 @@ function Index() {
           </div>
         </section>
 
-        <section id="faq" className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24">
+        <section id="faq" className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="reveal text-center">
             <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Dúvidas frequentes</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Perguntas de quem vive de comércio</h2>
+            <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Perguntas de quem vive de comércio</h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
               As dúvidas mais comuns sobre PDV, balança, software sob medida e suporte de T.I, respondidas de forma direta.
             </p>
@@ -518,11 +517,11 @@ function Index() {
         </section>
 
         <section id="contato" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-24">
-          <div className="reveal relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0a2540] via-[#0b3a5c] to-cyan-600 p-8 text-center sm:p-14">
+          <div className="reveal relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0a2540] via-[#0b3a5c] to-cyan-600 p-6 text-center sm:p-10">
             <div className="animate-float-y mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#050d1f]">
               <WhatsAppIcon className="h-8 w-8" />
             </div>
-            <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-black tracking-tight sm:text-5xl">Vamos destravar a sua operação?</h2>
+            <h2 className="mx-auto mt-6 max-w-2xl text-2xl font-black tracking-tight sm:text-4xl">Vamos destravar a sua operação?</h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-cyan-50 sm:text-lg">
               Chame no WhatsApp, conte o seu segmento e o que mais trava hoje. A equipe da AWP Systems entende o seu fluxo e mostra o melhor caminho.
             </p>
@@ -553,7 +552,7 @@ function Index() {
       <footer className="border-t border-white/10 bg-[#03081a]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
           <div>
-            <img src="/logo.png" alt="AWP Systems" className="h-12 w-auto rounded-md bg-white/95 px-2 py-1" />
+            <img src="/logo.png" alt="AWP Systems" className="h-12 w-auto" />
             <p className="mt-4 max-w-sm leading-relaxed text-slate-400">
               Software house com PDV para todos os segmentos, sistema automatizado de balança, software sob medida e serviços de T.I para o seu comércio.
             </p>
