@@ -251,7 +251,7 @@ function Index() {
               <h1 className="mt-6 text-3xl leading-[1.08] font-black tracking-tight sm:text-5xl lg:text-6xl">
                 Software que faz o seu comércio <span className="text-gradient">andar sem travar</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-xl">
+              <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
                 PDV para todos os segmentos, sistema automatizado de balança para restaurante e padaria, software sob medida e T.I que mantém tudo funcionando. Do peso na balança até o caixa fechando certinho.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -259,13 +259,13 @@ function Index() {
                   href={WHATSAPP}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-glow shine relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-7 py-4 text-base font-bold text-[#050d1f] sm:w-auto"
+                  className="btn-glow shine relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 text-sm font-bold sm:text-base text-[#050d1f] sm:w-auto"
                 >
                   <WhatsAppIcon className="h-5 w-5" /> Falar no WhatsApp
                 </a>
                 <a
                   href="#servicos"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-4 text-base font-bold backdrop-blur transition hover:border-cyan-300 hover:bg-white/20 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold sm:text-base backdrop-blur transition hover:border-cyan-300 hover:bg-white/20 sm:w-auto"
                 >
                   Ver os serviços <ArrowRight className="h-5 w-5" />
                 </a>
@@ -297,7 +297,7 @@ function Index() {
           <div className="reveal max-w-3xl">
             <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">O problema</p>
             <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Se alguma coisa aí trava, o prejuízo aparece no mesmo dia</h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
               Fila parada no almoço, peso digitado errado, caixa que não fecha, PDV que trava no fim de semana, computador e impressora parados. Quem vive de comércio conhece cada um desses problemas de perto.
             </p>
           </div>
@@ -324,7 +324,7 @@ function Index() {
             <div className="reveal max-w-3xl">
               <p className="text-sm font-bold tracking-widest text-cyan-600 uppercase">Serviços</p>
               <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Tudo o que o seu comércio precisa, em um só lugar</h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
                 Cinco serviços que se completam, do software ao suporte, para a operação andar organizada do início ao fim do dia.
               </p>
             </div>
@@ -357,12 +357,12 @@ function Index() {
               <article className="reveal card-cta flex flex-col justify-between p-6 text-white sm:p-8">
                 <div>
                   <Sparkles className="h-8 w-8 text-cyan-300" />
-                  <h3 className="mt-4 text-2xl leading-tight font-black sm:text-3xl">Não sabe por onde começar?</h3>
+                  <h3 className="mt-3 text-xl leading-tight font-black sm:text-2xl">Não sabe por onde começar?</h3>
                   <p className="mt-3 leading-relaxed text-cyan-50">
                     Conte o seu segmento e o que mais trava hoje, fila, pesagem, caixa ou equipamento. A equipe entende o seu fluxo e mostra o melhor caminho.
                   </p>
                 </div>
-                <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn-glow mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-4 font-bold text-[#050d1f] sm:w-auto">
+                <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn-glow mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-[#050d1f] sm:w-auto">
                   <WhatsAppIcon className="h-5 w-5" /> Chamar no WhatsApp
                 </a>
               </article>
@@ -374,7 +374,7 @@ function Index() {
           <div className="reveal max-w-3xl">
             <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Como funciona</p>
             <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Da balança até o caixa, sem digitação e sem erro</h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
               O fluxo foi desenhado para o horário de pico, quando não dá para parar, conferir papel e digitar peso na mão.
             </p>
           </div>
@@ -386,9 +386,9 @@ function Index() {
             ].map((step) => (
               <article key={step.n} className="card-premium reveal overflow-hidden">
                 {step.video ? (
-                  <video className="h-48 w-full object-cover" src={step.video} poster={step.poster ?? undefined} autoPlay muted loop playsInline preload="metadata" />
+                  <video className="h-40 w-full object-cover" src={step.video} poster={step.poster ?? undefined} autoPlay muted loop playsInline preload="metadata" />
                 ) : (
-                  <img src="/images/secao-fluxo.jpg" alt="Balança, PDV e impressora de cupom em balcão de restaurante" loading="lazy" className="h-48 w-full object-cover" />
+                  <img src="/images/secao-fluxo.jpg" alt="Balança, PDV e impressora de cupom em balcão de restaurante" loading="lazy" className="h-40 w-full object-cover" />
                 )}
                 <div className="p-6">
                   <span className="text-gradient text-3xl font-black">{step.n}</span>
@@ -399,8 +399,8 @@ function Index() {
             ))}
           </div>
           <figure className="reveal relative mt-10 overflow-hidden rounded-3xl border border-cyan-400/20">
-            <img src="/images/servico-padaria.jpg" alt="Balança de padaria pesando pães frescos em vitrine" loading="lazy" className="h-64 w-full object-cover sm:h-80" />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050d1f] via-[#050d1f]/70 to-transparent p-6 pt-16 text-lg font-bold sm:text-2xl">
+            <img src="/images/servico-padaria.jpg" alt="Balança de padaria pesando pães frescos em vitrine" loading="lazy" className="h-52 w-full object-cover sm:h-64" />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050d1f] via-[#050d1f]/70 to-transparent p-5 pt-12 text-base font-bold sm:text-xl">
               Padaria, restaurante, mercado ou loja, o fluxo é o mesmo: pesar, vender e fechar o caixa sem erro.
             </figcaption>
           </figure>
@@ -414,7 +414,7 @@ function Index() {
             <div className="reveal">
               <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Software sob medida</p>
               <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Feito para o seu fluxo, e não o contrário</h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
                 A equipe entende a sua operação desde a primeira conversa e entrega uma ferramenta enxuta, rápida e fácil de usar. Sem recurso que ninguém usa, sem tela confusa, sem complicação para a equipe.
               </p>
               <ul className="mt-6 space-y-3">
@@ -424,7 +424,7 @@ function Index() {
                   </li>
                 ))}
               </ul>
-              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn-glow mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-7 py-4 font-bold text-[#050d1f] sm:w-auto">
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn-glow mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 font-bold text-[#050d1f] sm:w-auto">
                 Quero um software sob medida <ArrowRight className="h-5 w-5" />
               </a>
             </div>
@@ -436,7 +436,7 @@ function Index() {
             <div className="reveal order-2 lg:order-1">
               <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Serviços de T.I</p>
               <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Nada parado no meio do movimento</h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
                 Computadores, rede e impressoras sempre funcionando. Quando surge qualquer imprevisto no dia a dia, o suporte responde rápido e resolve sem enrolação.
               </p>
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -451,7 +451,7 @@ function Index() {
                   </div>
                 ))}
               </div>
-              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn-glow mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-7 py-4 font-bold text-[#050d1f] sm:w-auto">
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn-glow mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 font-bold text-[#050d1f] sm:w-auto">
                 Preciso de suporte de T.I <ArrowRight className="h-5 w-5" />
               </a>
             </div>
@@ -466,7 +466,7 @@ function Index() {
             <div className="reveal max-w-3xl">
               <p className="text-sm font-bold tracking-widest text-cyan-600 uppercase">Depoimentos</p>
               <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Quem usa, conta como ficou a rotina</h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
                 Restaurante, padaria, loja e comércio, com o PDV, a balança e o suporte de T.I trabalhando juntos.
               </p>
             </div>
@@ -521,15 +521,15 @@ function Index() {
             <div className="animate-float-y mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#050d1f]">
               <WhatsAppIcon className="h-8 w-8" />
             </div>
-            <h2 className="mx-auto mt-6 max-w-2xl text-2xl font-black tracking-tight sm:text-4xl">Vamos destravar a sua operação?</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-cyan-50 sm:text-lg">
+            <h2 className="mx-auto mt-5 max-w-2xl text-2xl font-black tracking-tight sm:text-3xl">Vamos destravar a sua operação?</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-cyan-50 sm:text-base">
               Chame no WhatsApp, conte o seu segmento e o que mais trava hoje. A equipe da AWP Systems entende o seu fluxo e mostra o melhor caminho.
             </p>
             <a
               href={WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="btn-glow shine relative mt-8 inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-white px-8 py-4 text-base font-black text-[#050d1f] sm:w-auto sm:text-lg"
+              className="btn-glow shine relative mt-6 inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-white px-7 py-3 text-sm font-black text-[#050d1f] sm:w-auto sm:text-base"
             >
               <WhatsAppIcon className="h-6 w-6" /> {WHATSAPP_LABEL}
             </a>
@@ -570,7 +570,7 @@ function Index() {
           <div>
             <h3 className="font-black">Contato</h3>
             <p className="mt-4 text-slate-400">WhatsApp</p>
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="mt-1 inline-block text-lg font-bold text-cyan-300 hover:text-cyan-200">
+            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="mt-1 inline-block text-base font-bold text-cyan-300 hover:text-cyan-200">
               {WHATSAPP_LABEL}
             </a>
             <p className="mt-4 text-sm text-slate-500">Fale direto com a equipe e conte o que mais trava na sua operação.</p>
