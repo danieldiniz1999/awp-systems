@@ -405,7 +405,10 @@ function Index() {
             <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Como funciona</p>
             <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Da balança até o caixa, sem digitação e sem erro</h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              O fluxo foi desenhado para o horário de pico, quando não dá para parar, conferir papel e digitar peso na mão.
+              O fluxo foi desenhado para o horário de pico, quando não dá para parar, conferir papel e digitar peso na mão. A balança pesa, o PDV registra e o caixa recebe o valor certo, tudo no mesmo caminho, sem papel passando de mão em mão.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+              Quem opera não precisa decorar nada e nem fazer conta na cabeça. O sistema mostra o valor pesado na tela, a venda entra no PDV e o pagamento fecha no caixa, do jeito que o cliente espera.
             </p>
           </div>
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -428,6 +431,27 @@ function Index() {
               </article>
             ))}
           </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {[
+              { icon: ShieldCheck, title: "Menos erro", text: "Sem digitação manual do peso, sem valor trocado e sem retrabalho no fechamento do dia." },
+              { icon: Clock, title: "Fila mais rápida", text: "Pesar e vender no mesmo fluxo tira a fila do lugar e deixa a mesa livre mais rápido." },
+              { icon: CheckCircle2, title: "Fechamento confiável", text: "Venda, peso e pagamento juntos, e o caixa do fim do dia bate com o que foi vendido." },
+            ].map((item) => (
+              <article key={item.title} className="card-premium reveal p-4 sm:p-5">
+                <item.icon className="h-6 w-6 text-cyan-300" />
+                <h3 className="mt-3 text-base font-bold">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <div className="reveal mt-8">
+            <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Para quem serve</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {["Padaria", "Restaurante", "Mercado", "Loja", "Lanchonete", "Self-service"].map((item) => (
+                <span key={item} className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm font-bold text-cyan-200">{item}</span>
+              ))}
+            </div>
+          </div>
           <figure className="reveal relative mt-10 overflow-hidden rounded-3xl border border-cyan-400/20">
             <img src="/images/servico-padaria.jpg" alt="Balança de padaria pesando pães frescos em vitrine" loading="lazy" className="h-52 w-full object-cover sm:h-64" />
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050d1f] via-[#050d1f]/70 to-transparent p-5 pt-12 text-base font-bold sm:text-xl">
@@ -447,8 +471,11 @@ function Index() {
               <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
                 A equipe entende a sua operação desde a primeira conversa e entrega uma ferramenta enxuta, rápida e fácil de usar. Sem recurso que ninguém usa, sem tela confusa, sem complicação para a equipe.
               </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                Nada de sistema genérico que tenta servir todo mundo e não serve ninguém direito. O software nasce do seu fluxo, com as telas que a sua equipe usa de verdade, e muda junto quando a operação cresce.
+              </p>
               <ul className="mt-6 space-y-3">
-                {["Entendimento do fluxo desde a primeira conversa", "Sistema enxuto, rápido e fácil de usar", "Ferramenta que acompanha o crescimento da operação"].map((item) => (
+                {["Entendimento do fluxo desde a primeira conversa", "Sistema enxuto, rápido e fácil de usar", "Ferramenta que acompanha o crescimento da operação", "Telas simples, que a equipe aprende rápido", "Só o que você usa, sem recurso parado", "Acompanhamento depois da entrega"].map((item) => (
                   <li key={item} className="flex items-start gap-3 font-medium">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" /> {item}
                   </li>
@@ -457,6 +484,20 @@ function Index() {
               <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn-glow mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 font-bold text-[#050d1f] sm:w-auto">
                 Quero um software sob medida <ArrowRight className="h-5 w-5" />
               </a>
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                {[
+                  { n: "01", title: "Conversa", text: "A equipe entende como a sua operação funciona hoje." },
+                  { n: "02", title: "Desenho", text: "O fluxo é desenhado para o seu jeito de trabalhar." },
+                  { n: "03", title: "Entrega", text: "O sistema entra no ar e a equipe aprende a usar." },
+                  { n: "04", title: "Acompanhamento", text: "O software acompanha o crescimento da operação." },
+                ].map((item) => (
+                  <div key={item.n} className="card-premium p-4">
+                    <span className="text-gradient text-xl font-black">{item.n}</span>
+                    <h3 className="mt-1 text-sm font-bold">{item.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-300">{item.text}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -469,11 +510,24 @@ function Index() {
               <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
                 Computadores, rede e impressoras sempre funcionando. Quando surge qualquer imprevisto no dia a dia, o suporte responde rápido e resolve sem enrolação.
               </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                O trabalho é de prevenção, não só de apagar incêndio. A equipe acompanha os equipamentos, organiza a rede e deixa o backup em dia, para o problema ser resolvido antes de parar a venda.
+              </p>
+              <ul className="mt-6 space-y-3">
+                {["Resposta rápida quando surge um imprevisto", "Prevenção para nada parar no movimento", "Backup e segurança dos dados da empresa", "Organização da rede e dos equipamentos"].map((item) => (
+                  <li key={item} className="flex items-start gap-3 font-medium">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" /> {item}
+                  </li>
+                ))}
+              </ul>
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 {[
                   { icon: Laptop, label: "Computadores" },
                   { icon: Wifi, label: "Rede" },
                   { icon: Printer, label: "Impressoras" },
+                  { icon: Server, label: "Servidores" },
+                  { icon: ShieldCheck, label: "Backup e segurança" },
+                  { icon: Wrench, label: "Suporte remoto" },
                 ].map((item) => (
                   <div key={item.label} className="card-premium flex items-center gap-3 p-4">
                     <item.icon className="h-6 w-6 shrink-0 text-cyan-300" />
@@ -488,6 +542,88 @@ function Index() {
             <div className="reveal order-1 overflow-hidden rounded-3xl border border-cyan-400/20 shadow-2xl lg:order-2">
               <img src="/images/servico-ti.jpg" alt="Técnico de T.I. organizando rede e servidores" loading="lazy" className="h-full w-full object-cover" />
             </div>
+          </div>
+        </section>
+
+        <section id="clinica" className="bg-[#071633] py-12 sm:py-16">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+            <div className="reveal overflow-hidden rounded-3xl border border-cyan-400/20 shadow-2xl">
+              <img src="/images/servico-clinica.jpg" alt="TV indoor em sala de espera de clínica mostrando chamada de paciente" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <div className="reveal">
+              <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Para clínicas</p>
+              <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">A chamada na TV, sem grito e sem confusão na sala de espera</h2>
+              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                O paciente é chamado na TV da sala de espera, com senha e nome bem visíveis. A recepção chama pelo sistema, sem gritar nome no corredor, e quem espera sabe a sua vez sem ficar perguntando.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                A sala fica mais calma, a recepção trabalha organizada e o paciente chega no consultório certo, na hora certa, sem erro de chamada.
+              </p>
+              <ul className="mt-6 space-y-3">
+                {["Chamada na TV da sala de espera, com senha e nome", "Sem grito no corredor e sem paciente perdido", "Recepção organizada, com a fila sob controle", "Tela clara, que todo mundo na sala consegue ler"].map((item) => (
+                  <li key={item} className="flex items-start gap-3 font-medium">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" /> {item}
+                  </li>
+                ))}
+              </ul>
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn-glow mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 font-bold text-[#050d1f] sm:w-auto">
+                Quero a chamada na TV para a minha clínica <ArrowRight className="h-5 w-5" />
+              </a>
+            </div>
+          </div>
+          <div className="mx-auto mt-10 grid max-w-7xl gap-4 px-4 sm:grid-cols-3 sm:px-6">
+            {[
+              { n: "01", title: "Recepção chama", text: "A recepção chama o paciente pelo sistema, sem sair do lugar e sem gritar." },
+              { n: "02", title: "TV mostra a vez", text: "A TV da sala de espera mostra a senha, o nome e o consultório, bem visível para todo mundo." },
+              { n: "03", title: "Paciente vai ao consultório", text: "O paciente vê a sua vez na tela e vai direto ao consultório certo, sem confusão." },
+            ].map((item) => (
+              <article key={item.n} className="card-premium reveal p-4 sm:p-5">
+                <span className="text-gradient text-2xl font-black">{item.n}</span>
+                <h3 className="mt-2 text-base font-bold">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="ia-visao" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div className="reveal order-2 lg:order-1">
+              <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Inteligência artificial</p>
+              <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">I.A que enxerga e transforma imagem em informação</h2>
+              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                A inteligência artificial usa as câmeras para enxergar e transformar imagem em informação, como detecção, contagem e leitura de cena. O que hoje depende só do olho humano passa a ser feito pelo sistema, na hora, sem cansaço e sem distração.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                A equipe da AWP Systems estuda a sua operação e desenvolve a automação para o que você precisa, sem prometer o que não dá para medir. Cada projeto nasce do problema real da empresa, e não de uma ferramenta pronta que não cabe na sua rotina.
+              </p>
+              <ul className="mt-6 space-y-3">
+                {["Câmeras que viram dados para a decisão", "Detecção e contagem automática, na hora", "Automação feita para a sua operação, e não genérica"].map((item) => (
+                  <li key={item} className="flex items-start gap-3 font-medium">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" /> {item}
+                  </li>
+                ))}
+              </ul>
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn-glow mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 font-bold text-[#050d1f] sm:w-auto">
+                Quero I.A com visão computacional <ArrowRight className="h-5 w-5" />
+              </a>
+            </div>
+            <div className="reveal order-1 overflow-hidden rounded-3xl border border-cyan-400/20 shadow-2xl lg:order-2">
+              <img src="/images/servico-ia-visao.jpg" alt="Sistema de inteligência artificial com visão computacional analisando imagens em monitor" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {[
+              { icon: Eye, title: "Detecção", text: "O sistema detecta o que aparece na câmera e avisa na hora, sem depender de alguém olhando a tela o tempo todo." },
+              { icon: CheckCircle2, title: "Contagem", text: "Contagem automática de pessoas, veículos e objetos, com o número certo para a decisão." },
+              { icon: Monitor, title: "Leitura de cena", text: "A imagem vira informação organizada, para a equipe saber o que está acontecendo sem ir até o lugar." },
+            ].map((item) => (
+              <article key={item.title} className="card-premium reveal p-4 sm:p-5">
+                <item.icon className="h-6 w-6 text-cyan-300" />
+                <h3 className="mt-3 text-base font-bold">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{item.text}</p>
+              </article>
+            ))}
           </div>
         </section>
 
