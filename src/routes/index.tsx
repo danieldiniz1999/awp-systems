@@ -9,6 +9,8 @@ import {
   Code2,
   Laptop,
   Menu,
+  Eye,
+  Monitor,
   Printer,
   Scale,
   Server,
@@ -93,6 +95,24 @@ const services = [
     text: "Computadores, rede e impressoras sempre funcionando, com suporte que responde rápido quando surge um imprevisto.",
     points: ["Computadores, rede e impressoras", "Suporte rápido no dia a dia", "Prevenção para nada parar no movimento"],
   },
+  {
+    id: "clinica",
+    icon: Monitor,
+    title: "Sistema de chamada de pacientes com TV indoor para clínica",
+    image: "/images/servico-clinica.jpg",
+    alt: "TV indoor em sala de espera de clínica mostrando chamada de paciente",
+    text: "A chamada do paciente aparece na TV da sala de espera, com senha e nome, sem gritar nome no corredor e sem deixar ninguém perdido na fila.",
+    points: ["Chamada na TV da sala de espera", "Senha e nome bem visíveis", "Recepção organizada e sem confusão"],
+  },
+  {
+    id: "ia-visao",
+    icon: Eye,
+    title: "Desenvolvimento de I.A com visão computacional",
+    image: "/images/servico-ia-visao.jpg",
+    alt: "Sistema de inteligência artificial com visão computacional analisando imagens em monitor",
+    text: "Inteligência artificial que enxerga pelas câmeras e transforma imagem em informação, para automatizar o que hoje depende só do olho humano.",
+    points: ["Câmeras que viram dados", "Detecção e contagem automática", "Automação feita para a sua operação"],
+  },
 ];
 
 const testimonials = [
@@ -156,6 +176,14 @@ const faqs = [
   {
     q: "O PDV trava no movimento de fim de semana?",
     a: "Os clientes relatam o contrário. A Patrícia Oliveira, de loja de roupas e variedades, conta que o sistema é simples para a equipe operar, não trava no movimento de fim de semana e facilita o controle de vendas.",
+  },
+  {
+    q: "Como funciona o sistema de chamada de pacientes com TV indoor?",
+    a: "O paciente é chamado na TV da sala de espera, com senha e nome bem visíveis. A recepção chama pelo sistema, sem gritar nome no corredor, e quem espera sabe a sua vez sem ficar perguntando.",
+  },
+  {
+    q: "O que a I.A com visão computacional faz na prática?",
+    a: "Ela usa as câmeras para enxergar e transformar imagem em informação, como detecção, contagem e leitura de cena. A equipe da AWP Systems estuda a sua operação e desenvolve a automação para o que você precisa, sem prometer o que não dá para medir.",
   },
   {
     q: "Como falo com a AWP Systems para começar?",
@@ -252,7 +280,7 @@ function Index() {
                 Software que faz o seu comércio <span className="text-gradient">andar sem travar</span>
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
-                PDV para todos os segmentos, sistema automatizado de balança para restaurante e padaria, software sob medida e T.I que mantém tudo funcionando. Do peso na balança até o caixa fechando certinho.
+                PDV para todos os segmentos, sistema automatizado de balança, chamada de pacientes na TV para clínica, software sob medida, I.A com visão computacional e T.I que mantém tudo funcionando.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
@@ -308,7 +336,9 @@ function Index() {
               { icon: ShoppingCart, title: "Caixa que não fecha", text: "Venda, peso e pagamento desencontrados, e o fechamento do dia vira uma conta que não bate." },
               { icon: Zap, title: "PDV que trava", text: "Sistema lento ou travado justo no movimento de fim de semana, quando a loja mais vende." },
               { icon: Printer, title: "Equipamento parado", text: "Computador, rede ou impressora fora do ar, e ninguém para resolver na hora que precisa." },
-              { icon: ShieldCheck, title: "A solução AWP", text: "Balança, PDV, caixa, software sob medida e T.I no mesmo lugar, trabalhando juntos todos os dias." },
+              { icon: Monitor, title: "Fila desorganizada na clínica", text: "Paciente chamado no grito, ninguém sabe a sua vez e a recepção vira confusão na sala de espera." },
+              { icon: Eye, title: "Olho humano não dá conta", text: "Contar, conferir e acompanhar tudo na mão toma tempo e deixa passar o que a câmera veria na hora." },
+              { icon: ShieldCheck, title: "A solução AWP", text: "Balança, PDV, caixa, chamada na TV, I.A com visão, software sob medida e T.I no mesmo lugar, trabalhando juntos todos os dias." },
             ].map((item) => (
               <article key={item.title} className="card-premium reveal p-4 sm:p-5">
                 <span className="inline-flex rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 p-2.5 text-[#050d1f] shadow-lg shadow-cyan-500/30 ring-1 ring-white/20"><item.icon className="h-5 w-5" /></span>
@@ -323,9 +353,9 @@ function Index() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="reveal max-w-3xl">
               <p className="text-sm font-bold tracking-widest text-cyan-600 uppercase">Serviços</p>
-              <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Tudo o que o seu comércio precisa, em um só lugar</h2>
+              <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Tudo o que a sua operação precisa, em um só lugar</h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Cinco serviços que se completam, do software ao suporte, para a operação andar organizada do início ao fim do dia.
+                Sete serviços que se completam, do software ao suporte, para a operação andar organizada do início ao fim do dia.
               </p>
             </div>
             <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -554,7 +584,7 @@ function Index() {
           <div>
             <img src="/logo.png" alt="AWP Systems" className="h-12 w-auto" />
             <p className="mt-4 max-w-sm leading-relaxed text-slate-400">
-              Software house com PDV para todos os segmentos, sistema automatizado de balança, software sob medida e serviços de T.I para o seu comércio.
+              Software house com PDV para todos os segmentos, sistema automatizado de balança, chamada de pacientes com TV indoor, software sob medida, I.A com visão computacional e serviços de T.I.
             </p>
           </div>
           <div>
@@ -565,6 +595,8 @@ function Index() {
               <li>PDV para estabelecimento comercial</li>
               <li>Sistema automatizado de balança</li>
               <li>Serviços de T.I</li>
+              <li>Sistema de chamada de pacientes com TV indoor</li>
+              <li>Desenvolvimento de I.A com visão computacional</li>
             </ul>
           </div>
           <div>
