@@ -9,9 +9,8 @@ export function SiteFooter() {
         <div>
           <img src="/logo-v2.png" alt="AWP Systems" className="h-12 w-auto" />
           <p className="mt-4 max-w-sm leading-relaxed text-slate-400">
-            Software house com PDV para todos os segmentos, sistema automatizado de balança,
-            chamada de pacientes com TV indoor, totens e sistema de fila para hospitais e
-            clínicas, software sob medida, I.A com visão computacional e serviços de T.I.
+            Sistemas para bar e jantinha, lanchonete, panificadora, restaurante, clínica e
+            comércio, com PDV, suporte de T.I, redes e projetos com IA.
           </p>
         </div>
         <div>

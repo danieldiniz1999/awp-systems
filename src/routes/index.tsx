@@ -4,12 +4,12 @@ import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
-  Code2,
-  Scale,
+  Eye,
   Server,
   ShoppingCart,
   Sparkles,
   Star,
+  Store,
   Wrench,
 } from "lucide-react";
 import { homeFaqs } from "../lib/services";
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "AWP Systems, software house com PDV para todos os segmentos, sistema automatizado de balança para restaurante e padaria, software sob medida e serviços de T.I.",
+          "AWP Systems: sistemas para bar e jantinha, lanchonete, panificadora, restaurante, clínica e comércio, com PDV, suporte de T.I, redes e projetos com IA.",
       },
     ],
   }),
@@ -68,7 +68,7 @@ const testimonials = [
 
 // Só as dúvidas gerais ficam na principal. As dúvidas de cada serviço
 // estão na página do serviço, pelos índices do homeFaqs em lib/services.
-const faqs = [0, 4, 5, 10]
+const faqs = [0, 7, 10, 12]
   .map((index) => homeFaqs[index])
   .filter((faq): faq is (typeof homeFaqs)[number] => faq !== undefined);
 
@@ -111,7 +111,7 @@ function Index() {
                 Software que faz o seu comércio <span className="text-gradient">andar sem travar</span>
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
-                PDV para todos os segmentos, sistema automatizado de balança, chamada de pacientes na TV para clínica, totens e sistema de fila para hospitais e clínicas, software sob medida, I.A com visão computacional e T.I que mantém tudo funcionando.
+                Sistemas para bar e jantinha, lanchonete, panificadora, restaurante, clínica e comércio, com PDV para todos os segmentos, suporte de T.I, redes e projetos com IA.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
@@ -137,9 +137,9 @@ function Index() {
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-8 sm:px-6 lg:grid-cols-4">
             {[
               { icon: ShoppingCart, title: "PDV", text: "Para todos os segmentos" },
-              { icon: Scale, title: "Balança automática", text: "Restaurante e padaria" },
-              { icon: Code2, title: "Software sob medida", text: "Feito para o seu fluxo" },
-              { icon: Wrench, title: "T.I", text: "Computador, rede e impressora" },
+              { icon: Store, title: "Sistemas por segmento", text: "Bar, lanchonete, restaurante e mais" },
+              { icon: Wrench, title: "Suporte de T.I", text: "Computador, rede e impressora" },
+              { icon: Eye, title: "Projetos com IA", text: "Visão computacional" },
             ].map((item) => (
               <div key={item.title} className="reveal flex items-start gap-3">
                 <span className="rounded-xl bg-cyan-400/15 p-2.5 text-cyan-300"><item.icon className="h-5 w-5" /></span>
@@ -160,20 +160,23 @@ function Index() {
               A AWP Systems é uma software house que cria sistemas para o comércio e para a saúde. A equipe desenvolve o software, implanta na operação e acompanha no dia a dia, para o cliente vender, atender e se organizar sem travar.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Do PDV da loja à fila do hospital, tudo é feito para a rotina de quem usa, sem sistema genérico e sem complicação.
+              Do balcão da lanchonete à sala de espera da clínica, tudo é feito para a rotina de quem usa, sem sistema genérico e sem complicação.
             </p>
           </div>
           <div className="reveal mt-10">
             <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">O que a AWP fornece</p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {[
-                "PDV para todos os segmentos",
-                "Sistema automatizado de balança",
-                "Software sob medida",
-                "Serviços de T.I",
-                "Chamada de pacientes na TV",
-                "Totens e sistema de fila",
-                "I.A com visão computacional",
+                "Sistema para Bar e Jantinha",
+                "Sistema para Lanchonete",
+                "Sistema para Panificadora",
+                "Sistema para Restaurante",
+                "Sistema para Clínica",
+                "Sistema para Comércio",
+                "PDV",
+                "Suporte de T.I",
+                "Redes",
+                "Projetos com IA",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 font-medium">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" /> {item}
@@ -261,8 +264,8 @@ function Index() {
             <p className="mt-4 text-sm text-cyan-100">WhatsApp da AWP Systems: {WHATSAPP_LABEL}</p>
             <div className="mx-auto mt-8 grid max-w-2xl gap-3 text-left sm:grid-cols-3">
               {[
-                { icon: Server, label: "PDV e balança" },
-                { icon: Code2, label: "Software sob medida" },
+                { icon: Server, label: "PDV" },
+                { icon: Store, label: "Sistemas por segmento" },
                 { icon: Wrench, label: "Suporte de T.I" },
               ].map((item) => (
                 <div key={item.label} className="flex items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 font-bold">

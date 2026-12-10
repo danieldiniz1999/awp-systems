@@ -17,7 +17,7 @@ export const Route = createFileRoute("/servicos/$slug")({
       : "Serviço | AWP Systems";
     const description = service
       ? service.text
-      : "Serviços da AWP Systems: PDV, balança automatizada, software sob medida e T.I.";
+      : "Serviços da AWP Systems: sistemas para bar, lanchonete, panificadora, restaurante, clínica e comércio, PDV, suporte de T.I, redes e projetos com IA.";
     return {
       meta: [
         { title },
@@ -44,15 +44,15 @@ function ServiceDetailPage() {
             Serviço não encontrado
           </h1>
           <p className="mt-4 leading-relaxed text-slate-300">
-            Essa página não existe ou o serviço mudou de endereço. Veja todos os serviços da
-            AWP Systems na página principal.
+            Essa página não existe ou o serviço mudou de endereço. Volte para a página
+            principal e use o menu superior, em Serviços, para ver os serviços da AWP Systems.
           </p>
           <Link
             to="/"
-            hash="servicos"
+            hash="topo"
             className="btn-glow mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 font-bold text-[#050d1f]"
           >
-            Ver todos os serviços <ArrowRight className="h-5 w-5" />
+            Voltar para a página principal <ArrowRight className="h-5 w-5" />
           </Link>
         </main>
         <SiteFooter />
@@ -64,7 +64,7 @@ function ServiceDetailPage() {
   const others = services.filter((item) => item.slug !== service.slug);
   const serviceFaqs = [
     ...service.faqIndexes.map((index) => homeFaqs[index]),
-    homeFaqs[10],
+    homeFaqs[12],
   ].filter((faq): faq is (typeof homeFaqs)[number] => faq !== undefined);
 
   return (
@@ -74,7 +74,7 @@ function ServiceDetailPage() {
         <section className="mx-auto max-w-7xl px-4 pt-32 pb-12 sm:px-6 sm:pt-36 sm:pb-16 lg:pt-32">
           <Link
             to="/"
-            hash="servicos"
+            hash="topo"
             className="reveal inline-flex items-center gap-2 text-sm font-bold text-cyan-300 transition hover:text-cyan-200"
           >
             ← Todos os serviços
