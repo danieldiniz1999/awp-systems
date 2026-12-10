@@ -18,6 +18,7 @@ import {
   ShoppingCart,
   Sparkles,
   Star,
+  Ticket,
   Wifi,
   Wrench,
   X,
@@ -113,6 +114,15 @@ const services = [
     text: "Inteligência artificial que enxerga pelas câmeras e transforma imagem em informação, para automatizar o que hoje depende só do olho humano.",
     points: ["Câmeras que viram dados", "Detecção e contagem automática", "Automação feita para a sua operação"],
   },
+  {
+    id: "totem-fila",
+    icon: Ticket,
+    title: "Totens e sistema de fila para hospitais e clínicas",
+    image: "/images/servico-totem-fila.jpg",
+    alt: "Totem de autoatendimento em recepção de hospital com sistema de fila",
+    text: "O paciente retira a senha no totem de autoatendimento e acompanha a sua vez no painel, sem fila na recepção e sem confusão na sala de espera.",
+    points: ["Totem de autoatendimento para retirar a senha", "Fila organizada por ordem de chegada", "Painel com a vez de cada paciente"],
+  },
 ];
 
 const testimonials = [
@@ -180,6 +190,10 @@ const faqs = [
   {
     q: "Como funciona o sistema de chamada de pacientes com TV indoor?",
     a: "O paciente é chamado na TV da sala de espera, com senha e nome bem visíveis. A recepção chama pelo sistema, sem gritar nome no corredor, e quem espera sabe a sua vez sem ficar perguntando.",
+  },
+  {
+    q: "Como funciona o totem e o sistema de fila para hospitais e clínicas?",
+    a: "O paciente retira a senha no totem de autoatendimento, sem passar pela recepção, e acompanha a sua vez no painel da sala de espera. A chamada segue a ordem da fila e a recepção trabalha sem confusão.",
   },
   {
     q: "O que a I.A com visão computacional faz na prática?",
@@ -280,7 +294,7 @@ function Index() {
                 Software que faz o seu comércio <span className="text-gradient">andar sem travar</span>
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
-                PDV para todos os segmentos, sistema automatizado de balança, chamada de pacientes na TV para clínica, software sob medida, I.A com visão computacional e T.I que mantém tudo funcionando.
+                PDV para todos os segmentos, sistema automatizado de balança, chamada de pacientes na TV para clínica, totens e sistema de fila para hospitais e clínicas, software sob medida, I.A com visão computacional e T.I que mantém tudo funcionando.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
@@ -338,7 +352,8 @@ function Index() {
               { icon: Printer, title: "Equipamento parado", text: "Computador, rede ou impressora fora do ar, e ninguém para resolver na hora que precisa." },
               { icon: Monitor, title: "Fila desorganizada na clínica", text: "Paciente chamado no grito, ninguém sabe a sua vez e a recepção vira confusão na sala de espera." },
               { icon: Eye, title: "Olho humano não dá conta", text: "Contar, conferir e acompanhar tudo na mão toma tempo e deixa passar o que a câmera veria na hora." },
-              { icon: ShieldCheck, title: "A solução AWP", text: "Balança, PDV, caixa, chamada na TV, I.A com visão, software sob medida e T.I no mesmo lugar, trabalhando juntos todos os dias." },
+              { icon: Ticket, title: "Recepção lotada e fila sem ordem", text: "Paciente sem saber a sua vez, recepção lotada e a fila andando sem controle no hospital e na clínica." },
+              { icon: ShieldCheck, title: "A solução AWP", text: "Balança, PDV, caixa, chamada na TV, totem e fila, I.A com visão, software sob medida e T.I no mesmo lugar, trabalhando juntos todos os dias." },
             ].map((item) => (
               <article key={item.title} className="card-premium reveal p-4 sm:p-5">
                 <span className="inline-flex rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 p-2.5 text-[#050d1f] shadow-lg shadow-cyan-500/30 ring-1 ring-white/20"><item.icon className="h-5 w-5" /></span>
@@ -355,7 +370,7 @@ function Index() {
               <p className="text-sm font-bold tracking-widest text-cyan-600 uppercase">Serviços</p>
               <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Tudo o que a sua operação precisa, em um só lugar</h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Sete serviços que se completam, do software ao suporte, para a operação andar organizada do início ao fim do dia.
+                Oito serviços que se completam, do software ao suporte, para a operação andar organizada do início ao fim do dia.
               </p>
             </div>
             <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -627,6 +642,47 @@ function Index() {
           </div>
         </section>
 
+        <section id="totem-fila" className="bg-[#071633] py-12 sm:py-16">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+            <div className="reveal overflow-hidden rounded-3xl border border-cyan-400/20 shadow-2xl">
+              <img src="/images/servico-totem-fila.jpg" alt="Totem de autoatendimento em recepção de hospital com sistema de fila" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <div className="reveal">
+              <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Para hospitais e clínicas</p>
+              <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Totem na entrada e fila andando sem confusão</h2>
+              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                O paciente chega, retira a senha no totem de autoatendimento e espera a sua vez com calma. A recepção não precisa anotar nada na mão e a fila anda na ordem certa, sem fura-fila e sem reclamação.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                O painel mostra a senha chamada e o consultório, e o sistema organiza a fila por ordem de chegada e por prioridade. O hospital e a clínica atendem mais gente no dia, com a recepção tranquila e o paciente sabendo a sua vez.
+              </p>
+              <ul className="mt-6 space-y-3">
+                {["Totem de autoatendimento para retirar a senha", "Fila por ordem de chegada e por prioridade", "Painel com a senha chamada e o consultório", "Recepção sem papel e sem confusão"].map((item) => (
+                  <li key={item} className="flex items-start gap-3 font-medium">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" /> {item}
+                  </li>
+                ))}
+              </ul>
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn-glow mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 font-bold text-[#050d1f] sm:w-auto">
+                Quero totem e sistema de fila para a minha clínica <ArrowRight className="h-5 w-5" />
+              </a>
+            </div>
+          </div>
+          <div className="mx-auto mt-10 grid max-w-7xl gap-4 px-4 sm:grid-cols-3 sm:px-6">
+            {[
+              { n: "01", title: "Paciente retira a senha", text: "No totem de autoatendimento, sem passar pela recepção e sem fila no balcão." },
+              { n: "02", title: "Painel mostra a vez", text: "A senha chamada aparece no painel, com o consultório e a ordem da fila." },
+              { n: "03", title: "Atendimento na hora certa", text: "O paciente vai ao consultório na sua vez, sem confusão e sem espera sem fim." },
+            ].map((item) => (
+              <article key={item.n} className="card-premium reveal p-4 sm:p-5">
+                <span className="text-gradient text-2xl font-black">{item.n}</span>
+                <h3 className="mt-2 text-base font-bold">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="depoimentos" className="bg-white py-12 text-[#050d1f] sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="reveal max-w-3xl">
@@ -720,7 +776,7 @@ function Index() {
           <div>
             <img src="/logo-v2.png" alt="AWP Systems" className="h-12 w-auto" />
             <p className="mt-4 max-w-sm leading-relaxed text-slate-400">
-              Software house com PDV para todos os segmentos, sistema automatizado de balança, chamada de pacientes com TV indoor, software sob medida, I.A com visão computacional e serviços de T.I.
+              Software house com PDV para todos os segmentos, sistema automatizado de balança, chamada de pacientes com TV indoor, totens e sistema de fila para hospitais e clínicas, software sob medida, I.A com visão computacional e serviços de T.I.
             </p>
           </div>
           <div>
@@ -732,6 +788,7 @@ function Index() {
               <li>Sistema automatizado de balança</li>
               <li>Serviços de T.I</li>
               <li>Sistema de chamada de pacientes com TV indoor</li>
+              <li>Totens e sistema de fila para hospitais e clínicas</li>
               <li>Desenvolvimento de I.A com visão computacional</li>
             </ul>
           </div>
