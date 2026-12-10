@@ -80,7 +80,7 @@ export const services: ServiceDetail[] = [
     points: [
       "Mesa e comanda organizadas",
       "Pedido vai direto para a cozinha",
-      "Caixa fecha certinho no fim do dia",
+      "Conta fechada certa no fim da noite",
     ],
     eyebrow: "Para bar e jantinha",
     detailTitle: "O bar cheio, a comanda em ordem e a conta fechando sem erro",
@@ -198,7 +198,7 @@ export const services: ServiceDetail[] = [
       "PDV rápido no alto giro da manhã e da tarde",
       "Sem erro de preço no pão e no produto pesado",
       "Fila andando, sem cliente esperando",
-      "Fechamento de caixa confiável no fim do dia",
+      "Caixa do dia batendo com o que foi pesado e vendido",
     ],
     steps: [
       {
@@ -220,10 +220,10 @@ export const services: ServiceDetail[] = [
         title: "Caixa do dia",
         text: "Peso, venda e pagamento juntos no mesmo fluxo, e o fechamento do dia bate certinho.",
         image: "/images/secao-fluxo.jpg",
-        imageAlt: "Balança, PDV e impressora de cupom em balcão de restaurante",
+        imageAlt: "Balança, PDV e impressora de cupom em balcão de panificadora",
       },
     ],
-    extraTitle: "O que muda no dia a dia",
+    extraTitle: "O que muda na padaria",
     extraCards: [
       {
         icon: ShieldCheck,
@@ -272,7 +272,7 @@ export const services: ServiceDetail[] = [
       "Pesagem precisa e automática no self-service",
       "Menos erro de digitação no peso",
       "Fila do almoço andando, mesa girando",
-      "Fechamento de caixa confiável no fim do dia",
+      "Caixa do dia batendo com o que foi servido no almoço",
     ],
     steps: [
       {
@@ -297,7 +297,7 @@ export const services: ServiceDetail[] = [
         imageAlt: "Balança, PDV e impressora de cupom em balcão de restaurante",
       },
     ],
-    extraTitle: "O que muda no dia a dia",
+    extraTitle: "O que muda no restaurante",
     extraCards: [
       {
         icon: ShieldCheck,
@@ -386,8 +386,8 @@ export const services: ServiceDetail[] = [
     text: "PDV, controle de vendas e caixa organizados, para loja, mercado e variedades venderem sem travar.",
     points: [
       "PDV simples para a equipe",
-      "Controle de vendas organizado",
-      "Caixa fecha certinho no fim do dia",
+      "Vendas organizadas no dia a dia",
+      "Fechamento do dia sem desencontro",
     ],
     eyebrow: "Para o comércio",
     detailTitle: "Loja vendendo sem travar, com venda, caixa e controle no mesmo lugar",
@@ -399,27 +399,27 @@ export const services: ServiceDetail[] = [
     result:
       "Venda registrada sem travar, pagamento junto com a venda e fechamento do dia batendo, com o controle do comércio na mão do dono.",
     benefits: [
-      "Operação simples para a equipe",
-      "Não trava no movimento de fim de semana",
-      "Controle de vendas organizado",
+      "Equipe vendendo sem complicação",
+      "Firme no movimento de fim de semana",
+      "Vendas organizadas, sem papel solto",
       "Funciona em loja, mercado e variedades",
-      "Fechamento de caixa confiável",
+      "Caixa do dia batendo com o que foi vendido",
     ],
     steps: [
       {
         n: "01",
-        title: "Venda no PDV",
-        text: "A venda é registrada no PDV, simples para a equipe operar.",
+        title: "Venda no balcão",
+        text: "O cliente escolhe, a venda é registrada no PDV e o atendimento segue sem travar.",
       },
       {
         n: "02",
-        title: "Pagamento no caixa",
-        text: "O pagamento entra no caixa junto com a venda, sem desencontro.",
+        title: "Pagamento e troco",
+        text: "O pagamento entra no caixa junto com a venda e o troco sai certo, sem desencontro.",
       },
       {
         n: "03",
-        title: "Fechamento do dia",
-        text: "Venda e pagamento juntos, e o caixa do fim do dia bate certinho.",
+        title: "Dia fechado",
+        text: "Vendas, pagamentos e caixa juntos no fim do dia, com o controle do comércio na mão do dono.",
       },
     ],
     audiences: ["Loja", "Mercado", "Variedades"],
@@ -473,7 +473,7 @@ export const services: ServiceDetail[] = [
         title: "Fechamento do dia",
         text: "Venda e pagamento juntos no mesmo fluxo, e o caixa do fim do dia bate certinho.",
         image: "/images/secao-fluxo.jpg",
-        imageAlt: "Balança, PDV e impressora de cupom em balcão de restaurante",
+        imageAlt: "PDV, balança e impressora de cupom em balcão de loja",
       },
     ],
     audiences: ["Padaria", "Restaurante", "Mercado", "Loja", "Lanchonete", "Self-service"],
