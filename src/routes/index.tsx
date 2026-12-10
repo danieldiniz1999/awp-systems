@@ -249,8 +249,8 @@ function Index() {
             <div className="animate-float-y mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#050d1f]">
               <WhatsAppIcon className="h-8 w-8" />
             </div>
-            <h2 className="mx-auto mt-5 max-w-2xl text-2xl font-black tracking-tight sm:text-3xl">Vamos destravar a sua operação?</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-cyan-50 sm:text-base">
+            <h2 className="mx-auto mt-5 max-w-[calc(100%-4.5rem)] text-2xl font-black tracking-tight sm:max-w-2xl sm:text-3xl">Vamos destravar a sua operação?</h2>
+            <p className="mx-auto mt-4 max-w-[calc(100%-4.5rem)] text-sm leading-relaxed text-cyan-50 sm:max-w-2xl sm:text-base">
               Chame no WhatsApp, conte o seu segmento e o que mais trava hoje. A equipe da AWP Systems entende o seu fluxo e mostra o melhor caminho.
             </p>
             <a
