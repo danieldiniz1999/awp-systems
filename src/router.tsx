@@ -6,8 +6,13 @@ export const getRouter = () => {
   // One client per request: a module-level QueryClient leaks cached data between SSR requests.
   const queryClient = new QueryClient();
 
+  // Base do site: "/" no deploy normal, "/awp-systems" quando o build usa --base /awp-systems/ (GitHub Pages).
+  // Sem isso, o roteador vê o caminho /awp-systems/ e mostra a página 404 depois de carregar.
+  const basepath = (import.meta.env.BASE_URL || "/").replace(/\/$/, "") || "/";
+
   const router = createRouter({
     routeTree,
+    basepath,
     context: { queryClient },
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
