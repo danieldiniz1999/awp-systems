@@ -214,7 +214,7 @@ function Index() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-cyan-400/15 bg-[#050d1f]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-[72px] sm:px-6">
           <a href="#topo" className="flex items-center gap-3">
-            <img src="/logo.png" alt="AWP Systems" className="h-9 w-auto sm:h-11" />
+            <img src="/logo-v2.png" alt="AWP Systems" className="h-9 w-auto sm:h-11" />
           </a>
           <nav className="hidden items-center gap-7 text-sm font-medium text-slate-300 lg:flex">
             <a className="transition hover:text-cyan-300" href="#servicos">Serviços</a>
@@ -718,7 +718,7 @@ function Index() {
       <footer className="border-t border-white/10 bg-[#03081a]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
           <div>
-            <img src="/logo.png" alt="AWP Systems" className="h-12 w-auto" />
+            <img src="/logo-v2.png" alt="AWP Systems" className="h-12 w-auto" />
             <p className="mt-4 max-w-sm leading-relaxed text-slate-400">
               Software house com PDV para todos os segmentos, sistema automatizado de balança, chamada de pacientes com TV indoor, software sob medida, I.A com visão computacional e serviços de T.I.
             </p>
