@@ -77,9 +77,9 @@ export function SiteHeader() {
               />
             </button>
             {dropdownOpen && (
-              <div className="absolute top-full left-1/2 w-[26rem] -translate-x-1/2 pt-3">
+              <div className="absolute top-full left-1/2 w-[30rem] -translate-x-1/2 pt-3">
                 <div className="overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#071633] shadow-2xl shadow-black/50">
-                  <div className="grid grid-cols-2">
+                  <div className="grid grid-flow-col grid-rows-5">
                     {services.map((service) => (
                       <Link
                         key={service.slug}
@@ -92,7 +92,7 @@ export function SiteHeader() {
                         </span>
                         <span>
                           <span className="block text-sm leading-tight font-bold text-white group-hover:text-cyan-200">
-                            {service.shortTitle}
+                            {service.title}
                           </span>
                           <span className="mt-0.5 block text-xs leading-snug text-slate-400">
                             {service.text}
@@ -146,7 +146,7 @@ export function SiteHeader() {
         </div>
         {mobileServicesOpen && (
           <div className="max-h-[calc(100vh-9rem)] overflow-y-auto border-t border-white/10 bg-[#050d1f] px-4 py-3">
-            <div className="grid gap-1 sm:grid-cols-2">
+            <div className="grid gap-1">
               {services.map((service) => (
                 <Link
                   key={service.slug}
@@ -155,7 +155,7 @@ export function SiteHeader() {
                   className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm text-slate-300 transition hover:bg-cyan-400/10 hover:text-white"
                 >
                   <service.icon className="h-4 w-4 shrink-0 text-cyan-300" />
-                  {service.shortTitle}
+                  {service.title}
                 </Link>
               ))}
             </div>
