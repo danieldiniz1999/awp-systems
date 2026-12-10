@@ -111,6 +111,9 @@ function ServiceDetailPage() {
                   Ver outros serviços <ArrowRight className="h-5 w-5" />
                 </a>
               </div>
+              <p className="mt-4 text-sm text-slate-400">
+                Próximo passo: chame no WhatsApp e conte o seu segmento.
+              </p>
             </div>
             <div className="reveal overflow-hidden rounded-3xl border border-cyan-400/20 shadow-2xl">
               <img
@@ -170,6 +173,26 @@ function ServiceDetailPage() {
           </div>
         </section>
 
+        <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
+          <div className="reveal relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0a2540] via-[#0b3a5c] to-cyan-600 p-6 text-center sm:p-8">
+            <h2 className="mx-auto max-w-2xl text-xl font-black tracking-tight sm:text-2xl">
+              Fale agora com a equipe da AWP Systems
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-cyan-50 sm:text-base">
+              Chame no WhatsApp, conte o seu segmento e receba o próximo passo para colocar esse
+              serviço na sua operação.
+            </p>
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-glow shine relative mt-5 inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-white px-7 py-3 text-sm font-black text-[#050d1f] sm:w-auto sm:text-base"
+            >
+              <WhatsAppIcon className="h-6 w-6" /> {service.ctaLabel}
+            </a>
+          </div>
+        </section>
+
         {service.steps && (
           <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
             <div className="reveal max-w-3xl">
@@ -183,22 +206,12 @@ function ServiceDetailPage() {
             <div className="mt-10 grid gap-6 lg:grid-cols-3">
               {service.steps.map((step) => (
                 <article key={step.n} className="card-premium reveal overflow-hidden">
-                  {step.video ? (
-                    <video
-                      className="h-40 w-full object-cover"
-                      src={step.video}
-                      poster={step.poster ?? undefined}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                    />
-                  ) : step.image ? (
+                  {step.image ? (
                     <img
                       src={step.image}
                       alt={step.imageAlt ?? step.title}
                       loading="lazy"
+                      decoding="async"
                       className="h-40 w-full object-cover"
                     />
                   ) : null}
@@ -286,6 +299,7 @@ function ServiceDetailPage() {
                 src={service.figure.image}
                 alt={service.figure.alt}
                 loading="lazy"
+                decoding="async"
                 className="h-52 w-full object-cover sm:h-64"
               />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050d1f] via-[#050d1f]/70 to-transparent p-5 pt-12 text-base font-bold sm:text-xl">
@@ -371,6 +385,7 @@ function ServiceDetailPage() {
                     src={other.image}
                     alt={other.alt}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                   />
                   <span className="absolute top-4 left-4 rounded-full bg-[#050d1f]/85 px-3 py-1.5 text-xs font-bold text-cyan-300 backdrop-blur">

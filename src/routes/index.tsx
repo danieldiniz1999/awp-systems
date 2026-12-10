@@ -167,16 +167,16 @@ function Index() {
             <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">O que a AWP fornece</p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {[
+                "PDV",
+                "Projetos com IA",
+                "Redes",
                 "Sistema para Bar e Jantinha",
+                "Sistema para Clínica",
+                "Sistema para Comércio",
                 "Sistema para Lanchonete",
                 "Sistema para Panificadora",
                 "Sistema para Restaurante",
-                "Sistema para Clínica",
-                "Sistema para Comércio",
-                "PDV",
                 "Suporte de T.I",
-                "Redes",
-                "Projetos com IA",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 font-medium">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" /> {item}
