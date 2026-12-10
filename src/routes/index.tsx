@@ -1,25 +1,18 @@
-import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
+import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Code2,
-  Eye,
-  Monitor,
-  Printer,
   Scale,
   Server,
-  ShieldCheck,
   ShoppingCart,
   Sparkles,
   Star,
-  Ticket,
   Wrench,
-  Zap,
 } from "lucide-react";
-import { homeFaqs, services } from "../lib/services";
+import { homeFaqs } from "../lib/services";
 import { useReveal, WHATSAPP, WHATSAPP_LABEL } from "../lib/site";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
@@ -73,6 +66,12 @@ const testimonials = [
   },
 ];
 
+// Só as dúvidas gerais ficam na principal. As dúvidas de cada serviço
+// estão na página do serviço, pelos índices do homeFaqs em lib/services.
+const faqs = [0, 4, 5, 10]
+  .map((index) => homeFaqs[index])
+  .filter((faq): faq is (typeof homeFaqs)[number] => faq !== undefined);
+
 function Index() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const location = useLocation();
@@ -90,7 +89,7 @@ function Index() {
       <SiteHeader />
 
       <main id="topo">
-        <section className="relative overflow-hidden pt-24 pb-12 sm:pt-28 sm:pb-16">
+        <section className="relative overflow-hidden pt-32 pb-12 sm:pt-36 sm:pb-16 lg:pt-28">
           <video
             className="absolute inset-0 h-full w-full object-cover"
             src="/videos/hero.mp4"
@@ -124,10 +123,10 @@ function Index() {
                   <WhatsAppIcon className="h-5 w-5" /> Falar no WhatsApp
                 </a>
                 <a
-                  href="#servicos"
+                  href="#empresa"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold sm:text-base backdrop-blur transition hover:border-cyan-300 hover:bg-white/20 sm:w-auto"
                 >
-                  Ver os serviços <ArrowRight className="h-5 w-5" />
+                  Conhecer a empresa <ArrowRight className="h-5 w-5" />
                 </a>
               </div>
             </div>
@@ -153,128 +152,47 @@ function Index() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+        <section id="empresa" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="reveal max-w-3xl">
-            <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">O problema</p>
-            <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Se alguma coisa aí trava, o prejuízo aparece no mesmo dia</h2>
+            <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">A empresa</p>
+            <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Software house que entende de comércio</h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Fila parada no almoço, peso digitado errado, caixa que não fecha, PDV que trava no fim de semana, computador e impressora parados. Quem vive de comércio conhece cada um desses problemas de perto.
+              A AWP Systems é uma software house que cria sistemas para o comércio e para a saúde. A equipe desenvolve o software, implanta na operação e acompanha no dia a dia, para o cliente vender, atender e se organizar sem travar.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+              Do PDV da loja à fila do hospital, tudo é feito para a rotina de quem usa, sem sistema genérico e sem complicação.
             </p>
           </div>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { icon: Clock, title: "Fila no almoço", text: "Atendimento lento na balança, cliente esperando e mesa vazia enquanto a fila não anda." },
-              { icon: Scale, title: "Erro na pesagem", text: "Peso digitado na mão, erro de digitação e valor cobrado diferente do valor pesado." },
-              { icon: ShoppingCart, title: "Caixa que não fecha", text: "Venda, peso e pagamento desencontrados, e o fechamento do dia vira uma conta que não bate." },
-              { icon: Zap, title: "PDV que trava", text: "Sistema lento ou travado justo no movimento de fim de semana, quando a loja mais vende." },
-              { icon: Printer, title: "Equipamento parado", text: "Computador, rede ou impressora fora do ar, e ninguém para resolver na hora que precisa." },
-              { icon: Monitor, title: "Fila desorganizada na clínica", text: "Paciente chamado no grito, ninguém sabe a sua vez e a recepção vira confusão na sala de espera." },
-              { icon: Eye, title: "Olho humano não dá conta", text: "Contar, conferir e acompanhar tudo na mão toma tempo e deixa passar o que a câmera veria na hora." },
-              { icon: Ticket, title: "Recepção lotada e fila sem ordem", text: "Paciente sem saber a sua vez, recepção lotada e a fila andando sem controle no hospital e na clínica." },
-              { icon: ShieldCheck, title: "A solução AWP", text: "Balança, PDV, caixa, chamada na TV, totem e fila, I.A com visão, software sob medida e T.I no mesmo lugar, trabalhando juntos todos os dias." },
-            ].map((item) => (
-              <article key={item.title} className="card-premium reveal p-4 sm:p-5">
-                <span className="inline-flex rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 p-2.5 text-[#050d1f] shadow-lg shadow-cyan-500/30 ring-1 ring-white/20"><item.icon className="h-5 w-5" /></span>
-                <h3 className="mt-3 text-base font-bold sm:text-lg">{item.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="servicos" className="bg-white py-12 text-[#050d1f] sm:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="reveal max-w-3xl">
-              <p className="text-sm font-bold tracking-widest text-cyan-600 uppercase">Serviços</p>
-              <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Tudo o que a sua operação precisa, em um só lugar</h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Oito serviços que se completam, do software ao suporte, para a operação andar organizada do início ao fim do dia.
-              </p>
-            </div>
-            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {services.map((service) => (
-                <article key={service.id} className="card-premium card-light reveal group overflow-hidden !bg-white">
-                  <div className="relative h-44 overflow-hidden">
-                    <img src={service.image} alt={service.alt} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                    <span className="absolute top-4 left-4 rounded-full bg-[#050d1f]/85 px-3 py-1.5 text-xs font-bold text-cyan-300 backdrop-blur">
-                      AWP Systems
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <span className="inline-flex rounded-2xl bg-gradient-to-br from-[#0a2540] to-cyan-500 p-3 text-white"><service.icon className="h-6 w-6" /></span>
-                    <h3 className="mt-3 text-xl leading-tight font-black">{service.title}</h3>
-                    <p className="mt-3 leading-relaxed text-slate-600">{service.text}</p>
-                    <ul className="mt-4 space-y-2">
-                      {service.points.map((point) => (
-                        <li key={point} className="flex items-start gap-2 text-sm font-medium text-slate-700">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600" /> {point}
-                        </li>
-                      ))}
-                    </ul>
-                    <Link
-                      to="/servicos/$slug"
-                      params={{ slug: service.slug }}
-                      className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#050d1f] px-5 py-3 text-sm font-bold text-white transition hover:bg-cyan-600 sm:w-auto"
-                    >
-                      Ver detalhes <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </article>
+          <div className="reveal mt-10">
+            <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">O que a AWP fornece</p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {[
+                "PDV para todos os segmentos",
+                "Sistema automatizado de balança",
+                "Software sob medida",
+                "Serviços de T.I",
+                "Chamada de pacientes na TV",
+                "Totens e sistema de fila",
+                "I.A com visão computacional",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 font-medium">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" /> {item}
+                </li>
               ))}
-              <article className="reveal card-cta flex flex-col justify-between p-6 text-white sm:p-8">
-                <div>
-                  <Sparkles className="h-8 w-8 text-cyan-300" />
-                  <h3 className="mt-3 text-xl leading-tight font-black sm:text-2xl">Não sabe por onde começar?</h3>
-                  <p className="mt-3 leading-relaxed text-cyan-50">
-                    Conte o seu segmento e o que mais trava hoje, fila, pesagem, caixa ou equipamento. A equipe entende o seu fluxo e mostra o melhor caminho.
-                  </p>
-                </div>
-                <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn-glow mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-[#050d1f] sm:w-auto">
-                  <WhatsAppIcon className="h-5 w-5" /> Chamar no WhatsApp
-                </a>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="como-funciona" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="reveal max-w-3xl">
-            <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Como funciona</p>
-            <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Da balança até o caixa, sem digitação e sem erro</h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              O fluxo foi desenhado para o horário de pico, quando não dá para parar, conferir papel e digitar peso na mão. A balança pesa, o PDV registra e o caixa recebe o valor certo, tudo no mesmo caminho, sem papel passando de mão em mão.
+            </ul>
+            <p className="mt-6 text-sm text-slate-400">
+              Os detalhes de cada serviço estão no menu superior, em Serviços.
             </p>
           </div>
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {[
-              { n: "01", title: "Pesa na balança", text: "O cliente coloca o prato ou o produto na balança e o peso é registrado na hora, com precisão, sem digitação manual." },
-              { n: "02", title: "Vai direto para o PDV", text: "O valor pesado chega direto no PDV, a venda é registrada e o atendimento segue rápido, sem fila parada." },
-              { n: "03", title: "Caixa fecha certinho", text: "Venda, peso e pagamento ficam juntos no mesmo fluxo, e o fechamento de caixa no fim do dia bate certinho." },
-            ].map((step) => (
-              <article key={step.n} className="card-premium reveal p-6">
-                <span className="text-gradient text-3xl font-black">{step.n}</span>
-                <h3 className="mt-2 text-xl font-bold">{step.title}</h3>
-                <p className="mt-2 leading-relaxed text-slate-300">{step.text}</p>
-              </article>
-            ))}
-          </div>
-          <div className="reveal mt-8">
-            <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Para quem serve</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {["Padaria", "Restaurante", "Mercado", "Loja", "Lanchonete", "Self-service"].map((item) => (
-                <span key={item} className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm font-bold text-cyan-200">{item}</span>
-              ))}
-            </div>
-          </div>
         </section>
 
-        <section id="depoimentos" className="bg-white py-12 text-[#050d1f] sm:py-16">
+        <section id="cases" className="bg-white py-12 text-[#050d1f] sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="reveal max-w-3xl">
-              <p className="text-sm font-bold tracking-widest text-cyan-600 uppercase">Depoimentos</p>
+              <p className="text-sm font-bold tracking-widest text-cyan-600 uppercase">Cases</p>
               <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Quem usa, conta como ficou a rotina</h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Restaurante, padaria, loja e comércio, com o PDV, a balança e o suporte de T.I trabalhando juntos.
+                Restaurante, padaria, loja e comércio. Estes são alguns dos clientes que usam a AWP Systems todos os dias.
               </p>
             </div>
             <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -301,11 +219,11 @@ function Index() {
             <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">Dúvidas frequentes</p>
             <h2 className="mt-2 text-xl font-black tracking-tight sm:text-3xl">Perguntas de quem vive de comércio</h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              As dúvidas mais comuns sobre PDV, balança, software sob medida e suporte de T.I, respondidas de forma direta.
+              As dúvidas mais comuns, respondidas de forma direta.
             </p>
           </div>
           <div className="mt-6 space-y-2">
-            {homeFaqs.map((faq, index) => (
+            {faqs.map((faq, index) => (
               <div key={faq.q} className="card-premium reveal overflow-hidden !rounded-2xl">
                 <button
                   className="flex w-full items-center justify-between gap-3 p-4 text-left sm:p-5"

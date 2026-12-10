@@ -1,37 +1,46 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { services } from "../lib/services";
 import { WHATSAPP } from "../lib/site";
 
 const anchorItems = [
-  { label: "Como funciona", hash: "como-funciona" },
-  { label: "Depoimentos", hash: "depoimentos" },
+  { label: "A empresa", hash: "empresa" },
+  { label: "Cases", hash: "cases" },
   { label: "Dúvidas", hash: "faq" },
   { label: "Contato", hash: "contato" },
 ];
 
 export function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const mobileNavRef = useRef<HTMLElement>(null);
   const location = useLocation();
 
   useEffect(() => {
     setDropdownOpen(false);
-    setMenuOpen(false);
     setMobileServicesOpen(false);
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    if (!dropdownOpen) return;
+    if (!dropdownOpen && !mobileServicesOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setDropdownOpen(false);
+      if (event.key === "Escape") {
+        setDropdownOpen(false);
+        setMobileServicesOpen(false);
+      }
     };
     const onClick = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(target) &&
+        mobileNavRef.current &&
+        !mobileNavRef.current.contains(target)
+      ) {
         setDropdownOpen(false);
+        setMobileServicesOpen(false);
       }
     };
     document.addEventListener("keydown", onKey);
@@ -40,7 +49,7 @@ export function SiteHeader() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onClick);
     };
-  }, [dropdownOpen]);
+  }, [dropdownOpen, mobileServicesOpen]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-cyan-400/15 bg-[#050d1f]/85 backdrop-blur-xl">
@@ -57,7 +66,7 @@ export function SiteHeader() {
           >
             <button
               type="button"
-              onClick={() => setDropdownOpen(!dropdownOpen)}
+              onClick={() => setDropdownOpen(true)}
               aria-expanded={dropdownOpen}
               aria-haspopup="true"
               className="flex items-center gap-1.5 transition hover:text-cyan-300"
@@ -92,13 +101,6 @@ export function SiteHeader() {
                       </Link>
                     ))}
                   </div>
-                  <Link
-                    to="/"
-                    hash="servicos"
-                    className="block border-t border-white/10 px-4 py-3 text-center text-sm font-bold text-cyan-300 transition hover:bg-cyan-400/10"
-                  >
-                    Ver todos os serviços
-                  </Link>
                 </div>
               </div>
             )}
@@ -118,70 +120,56 @@ export function SiteHeader() {
           >
             Falar no WhatsApp
           </a>
-          <button
-            className="rounded-lg border border-white/15 p-2 text-white lg:hidden"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Abrir menu"
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
         </div>
       </div>
-      {menuOpen && (
-        <nav className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-white/10 bg-[#050d1f] px-4 py-4 lg:hidden">
-          <div className="flex flex-col gap-3 text-base font-medium">
-            <div className="rounded-2xl border border-white/10">
-              <button
-                type="button"
-                onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                aria-expanded={mobileServicesOpen}
-                className="flex w-full items-center justify-between px-4 py-3 text-left font-bold"
-              >
-                Serviços
-                <ChevronDown
-                  className={`h-5 w-5 text-cyan-300 transition-transform duration-300 ${mobileServicesOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-              {mobileServicesOpen && (
-                <div className="flex flex-col gap-1 border-t border-white/10 px-4 py-3">
-                  {services.map((service) => (
-                    <Link
-                      key={service.slug}
-                      to="/servicos/$slug"
-                      params={{ slug: service.slug }}
-                      className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm text-slate-300 transition hover:bg-cyan-400/10 hover:text-white"
-                    >
-                      <service.icon className="h-4 w-4 shrink-0 text-cyan-300" />
-                      {service.shortTitle}
-                    </Link>
-                  ))}
-                  <Link
-                    to="/"
-                    hash="servicos"
-                    className="mt-1 rounded-xl px-2 py-2.5 text-sm font-bold text-cyan-300 transition hover:bg-cyan-400/10"
-                  >
-                    Ver todos os serviços
-                  </Link>
-                </div>
-              )}
+
+      {/* Menu superior no celular e no tablet, sem hambúrguer: barra com rolagem lateral e lista de serviços ao tocar em Serviços. */}
+      <nav ref={mobileNavRef} className="border-t border-white/10 lg:hidden">
+        <div className="flex items-center gap-5 overflow-x-auto px-4 py-2.5 text-sm font-medium whitespace-nowrap text-slate-300 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+            aria-expanded={mobileServicesOpen}
+            aria-haspopup="true"
+            className="flex shrink-0 items-center gap-1.5 font-bold text-white"
+          >
+            Serviços
+            <ChevronDown
+              className={`h-4 w-4 text-cyan-300 transition-transform duration-300 ${mobileServicesOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+          {anchorItems.map((item) => (
+            <Link key={item.hash} to="/" hash={item.hash} className="shrink-0 transition hover:text-cyan-300">
+              {item.label}
+            </Link>
+          ))}
+        </div>
+        {mobileServicesOpen && (
+          <div className="max-h-[calc(100vh-9rem)] overflow-y-auto border-t border-white/10 bg-[#050d1f] px-4 py-3">
+            <div className="grid gap-1 sm:grid-cols-2">
+              {services.map((service) => (
+                <Link
+                  key={service.slug}
+                  to="/servicos/$slug"
+                  params={{ slug: service.slug }}
+                  className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm text-slate-300 transition hover:bg-cyan-400/10 hover:text-white"
+                >
+                  <service.icon className="h-4 w-4 shrink-0 text-cyan-300" />
+                  {service.shortTitle}
+                </Link>
+              ))}
             </div>
-            {anchorItems.map((item) => (
-              <Link key={item.hash} to="/" hash={item.hash} className="px-2 py-1">
-                {item.label}
-              </Link>
-            ))}
             <a
               href={WHATSAPP}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-5 py-3 text-center font-bold text-[#050d1f]"
+              className="mt-3 block rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-5 py-3 text-center text-sm font-bold text-[#050d1f]"
             >
               Falar no WhatsApp
             </a>
           </div>
-        </nav>
-      )}
+        )}
+      </nav>
     </header>
   );
 }

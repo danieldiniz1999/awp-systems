@@ -71,7 +71,7 @@ function ServiceDetailPage() {
     <div className="min-h-screen bg-[#050d1f] text-white antialiased">
       <SiteHeader />
       <main id="topo">
-        <section className="mx-auto max-w-7xl px-4 pt-24 pb-12 sm:px-6 sm:pt-32 sm:pb-16">
+        <section className="mx-auto max-w-7xl px-4 pt-32 pb-12 sm:px-6 sm:pt-36 sm:pb-16 lg:pt-32">
           <Link
             to="/"
             hash="servicos"
