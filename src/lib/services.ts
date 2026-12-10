@@ -54,6 +54,8 @@ export type ServiceDetail = {
   eyebrow: string;
   detailTitle: string;
   intro: string[];
+  pain?: string;
+  result?: string;
   benefits: string[];
   steps?: ServiceStep[];
   extraTitle?: string;
@@ -74,24 +76,27 @@ export const services: ServiceDetail[] = [
     shortTitle: "Bar e Jantinha",
     image: "/images/servico-bar-jantinha.jpg",
     alt: "Bar e jantinha com mesas, garçom servindo e balcão com bebidas",
-    text: "Sistema para bar e jantinha com mesa, comanda, cozinha e caixa no mesmo fluxo, para o atendimento não travar no horário de pico.",
+    text: "Mesa, comanda, cozinha e caixa no mesmo fluxo, para o bar atender rápido no horário de pico sem pedido perdido.",
     points: [
       "Mesa e comanda organizadas",
       "Pedido vai direto para a cozinha",
       "Caixa fecha certinho no fim do dia",
     ],
     eyebrow: "Para bar e jantinha",
-    detailTitle: "Mesa, comanda e cozinha no mesmo fluxo",
+    detailTitle: "O bar cheio, a comanda em ordem e a conta fechando sem erro",
     intro: [
-      "O pedido da mesa vai direto para a cozinha, sem papel passando de mão em mão e sem pedido perdido no caminho. A comanda fica organizada do início ao fim, e o garçom atende sem precisar correr atrás de anotação.",
-      "No horário de pico, quando a casa lota, o sistema segura o movimento: mesa aberta, pedido na cozinha e conta fechando no caixa, tudo no mesmo caminho.",
+      "No bar e na jantinha, o movimento vem de uma vez: mesa cheia, pedido na boca do garçom, cozinha no limite. Quando a comanda é papel solto e o pedido passa de mão em mão, alguma coisa se perde no caminho, e o cliente sente na espera e na conta.",
+      "O sistema da AWP Systems coloca mesa, comanda, cozinha e caixa no mesmo fluxo. O garçom anota na mesa, o pedido chega na cozinha na hora e a conta fecha no caixa sem erro. A casa atende mais gente, com menos correria e sem retrabalho.",
     ],
+    pain: "Comanda em papel solto, pedido perdido entre a mesa e a cozinha, conta que não bate no fim da noite e cliente esperando enquanto a casa está cheia.",
+    result:
+      "Mesa atendida rápido, cozinha sem pedido perdido e conta fechada certa, noite após noite, mesmo com a casa lotada.",
     benefits: [
       "Mesa e comanda organizadas do início ao fim",
-      "Pedido vai direto para a cozinha, sem papel perdido",
-      "Conta fechada no caixa sem erro",
+      "Pedido chega na cozinha na hora, sem papel perdido",
+      "Conta fechada no caixa sem erro e sem discussão",
       "Atendimento rápido no horário de pico",
-      "Fechamento do dia batendo com o que foi vendido",
+      "Fechamento da noite batendo com o que foi vendido",
     ],
     steps: [
       {
@@ -106,7 +111,7 @@ export const services: ServiceDetail[] = [
       },
       {
         n: "03",
-        title: "Conta e caixa",
+        title: "Conta fechada",
         text: "A conta fecha na mesa e o pagamento entra no caixa, sem erro.",
       },
     ],
@@ -122,21 +127,24 @@ export const services: ServiceDetail[] = [
     shortTitle: "Lanchonete",
     image: "/images/servico-lanchonete.jpg",
     alt: "Balcão de lanchonete com atendente servindo cliente e lanches na vitrine",
-    text: "Sistema para lanchonete com pedido rápido no balcão, cozinha organizada e caixa fechando certo, sem fila parada no lanche.",
+    text: "Pedido rápido no balcão, cozinha sem pedido perdido e caixa organizado, para a lanchonete vender mais no mesmo tempo.",
     points: [
       "Pedido rápido no balcão",
       "Cozinha sem pedido perdido",
       "Caixa e vendas organizados",
     ],
     eyebrow: "Para lanchonete",
-    detailTitle: "Pedido rápido no balcão, cozinha sem confusão",
+    detailTitle: "Pedido rápido no balcão, lanche na mão do cliente sem espera",
     intro: [
-      "Na lanchonete o cliente não quer esperar. O pedido entra no balcão, vai direto para a cozinha e sai rápido, sem fila parada e sem pedido trocado.",
-      "O sistema organiza o pedido do início ao fim: balcão, cozinha e caixa no mesmo fluxo, para a equipe atender mais gente no mesmo tempo.",
+      "Na lanchonete, quem pede tem pressa. Se o pedido demora para chegar na cozinha ou some no meio do caminho, a fila cresce, o cliente desiste e a venda se perde. Papel, grito e memória não seguram o movimento.",
+      "O sistema da AWP Systems organiza o pedido do início ao fim: balcão, cozinha e caixa no mesmo fluxo. O pedido entra e já está na cozinha, o lanche sai rápido e o pagamento fecha sem erro. A equipe atende mais gente no mesmo tempo, sem correria.",
     ],
+    pain: "Fila parada no balcão, pedido trocado ou perdido, cozinha sem saber o que preparar primeiro e cliente desistindo de esperar.",
+    result:
+      "Pedido entrando e saindo rápido, cozinha trabalhando na ordem certa e caixa organizado, com mais vendas no mesmo horário.",
     benefits: [
       "Pedido rápido no balcão, sem fila parada",
-      "Cozinha recebe o pedido na hora, sem papel",
+      "Cozinha recebe o pedido na hora, na ordem certa",
       "Sem pedido trocado e sem retrabalho",
       "Caixa organizado e fechamento confiável",
       "Atendimento ágil no horário de pico",
@@ -150,7 +158,7 @@ export const services: ServiceDetail[] = [
       {
         n: "02",
         title: "Preparo na cozinha",
-        text: "A cozinha recebe o pedido na hora e prepara sem papel perdido.",
+        text: "A cozinha recebe o pedido na hora, na ordem certa, sem papel perdido.",
       },
       {
         n: "03",
@@ -170,42 +178,47 @@ export const services: ServiceDetail[] = [
     shortTitle: "Panificadora",
     image: "/images/servico-padaria.jpg",
     alt: "Balança de panificadora pesando pães frescos em vitrine",
-    text: "Sistema para panificadora com pesagem precisa na balança, PDV rápido e caixa fechando certo no alto giro da manhã e do fim da tarde.",
+    text: "Pesagem precisa na balança, PDV rápido e caixa certo no alto giro da manhã e do fim da tarde.",
     points: [
       "Pesagem precisa na balança",
       "PDV rápido no alto giro",
       "Caixa fecha certinho",
     ],
     eyebrow: "Para panificadora",
-    detailTitle: "Da balança até o caixa, sem digitação e sem erro",
+    detailTitle: "Pesagem certa, fila andando e caixa fechando no alto giro",
     intro: [
-      "O fluxo foi desenhado para o horário de pico, quando não dá para parar, conferir papel e digitar peso na mão. A balança pesa, o PDV registra e o caixa recebe o valor certo, tudo no mesmo caminho, sem papel passando de mão em mão.",
-      "Quem opera não precisa decorar nada e nem fazer conta na cabeça. O sistema mostra o valor pesado na tela, a venda entra no PDV e o pagamento fecha no caixa, do jeito que o cliente espera.",
+      "Na panificadora, o dia começa cedo e o giro é alto: pão na balança, cliente com pressa, fila crescendo. Quando o peso é digitado na mão, o erro entra no preço, a fila trava e o fechamento do dia vira uma conta que não bate.",
+      "O sistema da AWP Systems pesa, registra e cobra no mesmo fluxo. A balança manda o valor direto para o PDV, a venda é registrada na hora e o caixa recebe o valor certo. A manhã passa rápido, a fila anda e o fechamento bate.",
     ],
+    pain: "Peso digitado na mão, valor cobrado diferente do valor pesado, fila travada no alto giro da manhã e caixa que não fecha no fim do dia.",
+    result:
+      "Pesagem precisa, atendimento rápido na fila e fechamento de caixa batendo certinho, todos os dias.",
     benefits: [
-      "Pesagem precisa e automática",
-      "Menos erro de digitação",
-      "Atendimento mais rápido na fila",
+      "Pesagem precisa e automática, sem digitação",
+      "PDV rápido no alto giro da manhã e da tarde",
+      "Sem erro de preço no pão e no produto pesado",
+      "Fila andando, sem cliente esperando",
+      "Fechamento de caixa confiável no fim do dia",
     ],
     steps: [
       {
         n: "01",
-        title: "Pesa na balança",
-        text: "O cliente coloca o prato ou o produto na balança e o peso é registrado na hora, com precisão, sem digitação manual.",
+        title: "Pesa no balcão",
+        text: "O produto vai para a balança do balcão e o peso entra no sistema na hora, sem ninguém digitar nada.",
         video: "/videos/balanca.mp4",
         poster: "/videos/balanca-poster.jpg",
       },
       {
         n: "02",
-        title: "Vai direto para o PDV",
-        text: "O valor pesado chega direto no PDV, a venda é registrada e o atendimento segue rápido, sem fila parada.",
+        title: "Venda no PDV",
+        text: "O valor pesado cai no PDV, a venda é registrada e o próximo cliente já é atendido.",
         video: "/videos/pdv.mp4",
         poster: "/videos/pdv-poster.jpg",
       },
       {
         n: "03",
-        title: "Caixa fecha certinho",
-        text: "Venda, peso e pagamento ficam juntos no mesmo fluxo, e o fechamento de caixa no fim do dia bate certinho.",
+        title: "Caixa do dia",
+        text: "Peso, venda e pagamento juntos no mesmo fluxo, e o fechamento do dia bate certinho.",
         image: "/images/secao-fluxo.jpg",
         imageAlt: "Balança, PDV e impressora de cupom em balcão de restaurante",
       },
@@ -214,18 +227,18 @@ export const services: ServiceDetail[] = [
     extraCards: [
       {
         icon: ShieldCheck,
-        title: "Menos erro",
-        text: "Sem digitação manual do peso, sem valor trocado e sem retrabalho no fechamento do dia.",
+        title: "Peso certo",
+        text: "Sem digitação manual, sem valor trocado no pão e sem retrabalho no fechamento do dia.",
       },
       {
         icon: Clock,
-        title: "Fila mais rápida",
-        text: "Pesar e vender no mesmo fluxo tira a fila do lugar e deixa a mesa livre mais rápido.",
+        title: "Giro da manhã",
+        text: "Pesar e vender no mesmo fluxo tira a fila do balcão e deixa o cliente ir embora rápido.",
       },
       {
         icon: CheckCircle2,
-        title: "Fechamento confiável",
-        text: "Venda, peso e pagamento juntos, e o caixa do fim do dia bate com o que foi vendido.",
+        title: "Caixa confiável",
+        text: "Peso, venda e pagamento juntos, e o caixa do fim do dia bate com o que foi vendido.",
       },
     ],
     audiences: ["Panificadora", "Padaria", "Confeitaria"],
@@ -240,43 +253,46 @@ export const services: ServiceDetail[] = [
     shortTitle: "Restaurante",
     image: "/images/servico-balanca.jpg",
     alt: "Balança digital de restaurante pesando prato no self-service",
-    text: "Sistema para restaurante com pesagem no self-service, PDV e caixa no mesmo fluxo, para o almoço andar rápido e o fechamento bater certinho.",
+    text: "Pesagem no self-service, PDV e caixa no mesmo fluxo, para o almoço andar rápido e o fechamento bater certinho.",
     points: [
       "Pesagem precisa no self-service",
       "Fila do almoço mais rápida",
       "Fechamento de caixa confiável",
     ],
     eyebrow: "Para restaurante",
-    detailTitle: "Almoço rápido, pesagem certa e caixa fechando",
+    detailTitle: "Self-service rápido, prato pesado certo e almoço sem fila parada",
     intro: [
-      "O fluxo foi desenhado para o horário de pico, quando não dá para parar, conferir papel e digitar peso na mão. A balança pesa, o PDV registra e o caixa recebe o valor certo, tudo no mesmo caminho, sem papel passando de mão em mão.",
-      "Quem opera não precisa decorar nada e nem fazer conta na cabeça. O sistema mostra o valor pesado na tela, a venda entra no PDV e o pagamento fecha no caixa, do jeito que o cliente espera.",
+      "No restaurante, o almoço não espera: prato na balança, fila crescendo, mesa esperando. Quando o peso é digitado na mão, o erro entra no preço, a fila trava e o cliente almoça com pressa ou vai embora.",
+      "O sistema da AWP Systems foi desenhado para o horário de pico. A balança pesa, o PDV registra e o caixa recebe o valor certo, tudo no mesmo caminho. O almoço anda, a mesa gira e o fechamento do dia bate.",
     ],
+    pain: "Fila parada no almoço, peso digitado errado, valor cobrado diferente do valor pesado e caixa que não fecha no fim do dia.",
+    result:
+      "Almoço andando rápido, pesagem certa em cada prato e fechamento de caixa batendo certinho, todos os dias.",
     benefits: [
-      "Pesagem precisa e automática",
-      "Menos erro de digitação",
-      "Atendimento mais rápido na fila",
+      "Pesagem precisa e automática no self-service",
+      "Menos erro de digitação no peso",
+      "Fila do almoço andando, mesa girando",
       "Fechamento de caixa confiável no fim do dia",
     ],
     steps: [
       {
         n: "01",
-        title: "Pesa na balança",
-        text: "O cliente coloca o prato ou o produto na balança e o peso é registrado na hora, com precisão, sem digitação manual.",
+        title: "Prato na balança",
+        text: "No self-service, o cliente pesa o prato e o valor aparece na hora, sem digitação e sem erro.",
         video: "/videos/balanca.mp4",
         poster: "/videos/balanca-poster.jpg",
       },
       {
         n: "02",
-        title: "Vai direto para o PDV",
-        text: "O valor pesado chega direto no PDV, a venda é registrada e o atendimento segue rápido, sem fila parada.",
+        title: "Do peso ao PDV",
+        text: "O valor pesado chega direto no PDV, a venda é registrada e a fila do almoço anda.",
         video: "/videos/pdv.mp4",
         poster: "/videos/pdv-poster.jpg",
       },
       {
         n: "03",
-        title: "Caixa fecha certinho",
-        text: "Venda, peso e pagamento ficam juntos no mesmo fluxo, e o fechamento de caixa no fim do dia bate certinho.",
+        title: "Almoço fechado",
+        text: "Venda, peso e pagamento juntos, e o caixa do fim do dia bate com o que foi servido.",
         image: "/images/secao-fluxo.jpg",
         imageAlt: "Balança, PDV e impressora de cupom em balcão de restaurante",
       },
@@ -286,17 +302,17 @@ export const services: ServiceDetail[] = [
       {
         icon: ShieldCheck,
         title: "Menos erro",
-        text: "Sem digitação manual do peso, sem valor trocado e sem retrabalho no fechamento do dia.",
+        text: "Sem digitação manual do peso, sem valor trocado no prato e sem retrabalho no fechamento.",
       },
       {
         icon: Clock,
-        title: "Fila mais rápida",
+        title: "Fila do almoço",
         text: "Pesar e vender no mesmo fluxo tira a fila do lugar e deixa a mesa livre mais rápido.",
       },
       {
         icon: CheckCircle2,
-        title: "Fechamento confiável",
-        text: "Venda, peso e pagamento juntos, e o caixa do fim do dia bate com o que foi vendido.",
+        title: "Fechamento certo",
+        text: "Venda, peso e pagamento juntos, e o caixa do fim do dia bate com o que foi servido.",
       },
     ],
     audiences: ["Restaurante", "Self-service", "Marmitex"],
@@ -317,18 +333,21 @@ export const services: ServiceDetail[] = [
     shortTitle: "Clínica",
     image: "/images/servico-clinica.jpg",
     alt: "TV indoor em sala de espera de clínica mostrando chamada de paciente",
-    text: "Sistema para clínica com chamada de pacientes na TV da sala de espera, recepção organizada e atendimento sem confusão.",
+    text: "Chamada de pacientes na TV da sala de espera, recepção organizada e atendimento sem confusão.",
     points: [
       "Chamada na TV da sala de espera",
       "Senha e nome bem visíveis",
       "Recepção organizada e sem confusão",
     ],
     eyebrow: "Para clínicas",
-    detailTitle: "A chamada na TV, sem grito e sem confusão na sala de espera",
+    detailTitle: "Paciente chamado na TV, sala calma e recepção sem confusão",
     intro: [
-      "O paciente é chamado na TV da sala de espera, com senha e nome bem visíveis. A recepção chama pelo sistema, sem gritar nome no corredor, e quem espera sabe a sua vez sem ficar perguntando.",
-      "A sala fica mais calma, a recepção trabalha organizada e o paciente chega no consultório certo, na hora certa, sem erro de chamada.",
+      "Na clínica, a sala de espera lotada vira confusão rápido: nome gritado no corredor, paciente sem saber a sua vez, recepção interrompida a toda hora. Quem espera fica nervoso, quem atende perde o ritmo.",
+      "O sistema da AWP Systems chama o paciente na TV da sala de espera, com senha e nome bem visíveis. A recepção chama pelo sistema, sem sair do lugar e sem gritar. O paciente vê a sua vez na tela e vai direto ao consultório certo, na hora certa.",
     ],
+    pain: "Paciente chamado no grito, ninguém sabendo a sua vez, recepção interrompida e sala de espera virando confusão.",
+    result:
+      "Sala de espera calma, paciente sabendo a sua vez e recepção trabalhando organizada, sem interrupção.",
     benefits: [
       "Chamada na TV da sala de espera, com senha e nome",
       "Sem grito no corredor e sem paciente perdido",
@@ -364,18 +383,21 @@ export const services: ServiceDetail[] = [
     shortTitle: "Comércio",
     image: "/images/servico-comercio.jpg",
     alt: "Loja de variedades organizada com balcão de caixa e terminal de PDV",
-    text: "Sistema para comércio com PDV, controle de vendas e caixa organizados, para loja, mercado e variedades venderem sem travar.",
+    text: "PDV, controle de vendas e caixa organizados, para loja, mercado e variedades venderem sem travar.",
     points: [
       "PDV simples para a equipe",
       "Controle de vendas organizado",
       "Caixa fecha certinho no fim do dia",
     ],
     eyebrow: "Para o comércio",
-    detailTitle: "Vender, controlar e fechar o caixa sem travar",
+    detailTitle: "Loja vendendo sem travar, com venda, caixa e controle no mesmo lugar",
     intro: [
-      "O PDV foi pensado para estabelecimento comercial de todos os segmentos, como loja, mercado e variedades. A operação é simples para a equipe e o controle de vendas fica organizado no dia a dia.",
-      "Venda, pagamento e fechamento andam juntos no mesmo sistema. A equipe vende sem complicação e o dono sabe o que entrou, o que saiu e o que ficou no caixa.",
+      "Na loja, a venda não pode parar: cliente no balcão, sistema lento, caixa desencontrado. Quando o PDV trava no movimento ou a venda e o pagamento não se encontram, o fechamento do dia vira uma conta que não bate e o dono não sabe o que vendeu de verdade.",
+      "O sistema da AWP Systems junta PDV, controle de vendas e caixa no mesmo lugar. A equipe vende sem complicação, o pagamento entra junto com a venda e o dono acompanha o dia com os números certos. Simples de operar, firme no movimento.",
     ],
+    pain: "PDV travando no movimento, venda e pagamento desencontrados, caixa que não fecha e dono sem saber o que vendeu no dia.",
+    result:
+      "Venda registrada sem travar, pagamento junto com a venda e fechamento do dia batendo, com o controle do comércio na mão do dono.",
     benefits: [
       "Operação simples para a equipe",
       "Não trava no movimento de fim de semana",
@@ -419,11 +441,14 @@ export const services: ServiceDetail[] = [
       "Funciona em loja, mercado, restaurante e mais",
     ],
     eyebrow: "PDV",
-    detailTitle: "PDV que não trava no movimento",
+    detailTitle: "PDV que aguenta o movimento e não trava na hora da venda",
     intro: [
-      "PDV simples para a equipe operar, que não trava no movimento e deixa o controle de vendas muito mais fácil.",
-      "O PDV foi pensado para estabelecimento comercial de todos os segmentos, como loja, mercado, restaurante, padaria, lanchonete e variedades. A operação é simples para a equipe e o controle de vendas fica organizado no dia a dia.",
+      "O PDV é o coração da venda. Se ele trava no fim de semana, a fila cresce, o cliente desiste e a loja perde venda na hora que mais vende. Sistema lento no caixa é prejuízo na certa.",
+      "O PDV da AWP Systems foi feito para o movimento: simples para a equipe operar, firme no fim de semana e com o controle de vendas organizado no dia a dia. Venda registrada, pagamento no caixa e fechamento batendo, sem complicação.",
     ],
+    pain: "PDV lento ou travado justo no movimento, fila crescendo no caixa e venda perdida na hora que a loja mais vende.",
+    result:
+      "Venda registrada sem travar, equipe operando com segurança e fechamento do dia batendo certinho.",
     benefits: [
       "Operação simples para a equipe",
       "Não trava no movimento de fim de semana",
@@ -433,15 +458,20 @@ export const services: ServiceDetail[] = [
     steps: [
       {
         n: "01",
-        title: "Vai direto para o PDV",
-        text: "O valor pesado chega direto no PDV, a venda é registrada e o atendimento segue rápido, sem fila parada.",
+        title: "Venda registrada",
+        text: "A venda é registrada no PDV, simples para a equipe operar, sem tela confusa.",
         video: "/videos/pdv.mp4",
         poster: "/videos/pdv-poster.jpg",
       },
       {
         n: "02",
-        title: "Caixa fecha certinho",
-        text: "Venda, peso e pagamento ficam juntos no mesmo fluxo, e o fechamento de caixa no fim do dia bate certinho.",
+        title: "Pagamento no caixa",
+        text: "O pagamento entra no caixa junto com a venda, sem desencontro.",
+      },
+      {
+        n: "03",
+        title: "Fechamento do dia",
+        text: "Venda e pagamento juntos no mesmo fluxo, e o caixa do fim do dia bate certinho.",
         image: "/images/secao-fluxo.jpg",
         imageAlt: "Balança, PDV e impressora de cupom em balcão de restaurante",
       },
@@ -465,11 +495,14 @@ export const services: ServiceDetail[] = [
       "Prevenção para nada parar no movimento",
     ],
     eyebrow: "Suporte de T.I",
-    detailTitle: "Nada parado no meio do movimento",
+    detailTitle: "Nada parado no meio do movimento: computador, rede e impressora funcionando",
     intro: [
-      "Computadores, rede e impressoras sempre funcionando. Quando surge qualquer imprevisto no dia a dia, o suporte responde rápido e resolve sem enrolação.",
-      "O trabalho é de prevenção, não só de apagar incêndio. A equipe acompanha os equipamentos, organiza a rede e deixa o backup em dia, para o problema ser resolvido antes de parar a venda.",
+      "No comércio, um computador parado ou uma impressora fora do ar para a venda na hora. E quando ninguém resolve rápido, o prejuízo cresce a cada minuto: fila no caixa, pedido sem imprimir, equipe parada.",
+      "O suporte de T.I da AWP Systems mantém computadores, rede e impressoras sempre funcionando. Quando surge um imprevisto, o suporte responde rápido e resolve sem enrolação. E o trabalho é de prevenção, para o problema ser resolvido antes de parar a venda.",
     ],
+    pain: "Computador, rede ou impressora parados no meio do movimento, sem ninguém para resolver na hora que precisa.",
+    result:
+      "Equipamentos funcionando todos os dias, imprevisto resolvido rápido e venda sem parar.",
     benefits: [
       "Resposta rápida quando surge um imprevisto",
       "Prevenção para nada parar no movimento",
@@ -496,18 +529,21 @@ export const services: ServiceDetail[] = [
     shortTitle: "Redes",
     image: "/images/servico-redes.jpg",
     alt: "Rack de rede organizado com cabos e técnico conferindo as conexões",
-    text: "Redes organizadas para a sua empresa: cabeamento, Wi-Fi e equipamentos no lugar, para a internet não cair no meio do movimento.",
+    text: "Cabeamento, Wi-Fi e equipamentos no lugar, para a internet não cair no meio do movimento.",
     points: [
       "Wi-Fi estável em todo o salão",
       "Cabeamento organizado",
       "Internet sem cair no movimento",
     ],
     eyebrow: "Redes",
-    detailTitle: "Internet estável, sem cair no meio do movimento",
+    detailTitle: "Wi-Fi forte no salão todo e internet que não cai na hora da venda",
     intro: [
-      "Quando a rede cai, o PDV para, o cartão não passa e a venda trava. O serviço de redes deixa o cabeamento, o Wi-Fi e os equipamentos no lugar certo, para a internet segurar o movimento do dia.",
-      "A equipe vê como está a rede hoje, organiza os cabos e ajusta o sinal, para a conexão alcançar o salão todo e o sistema não parar na hora que mais precisa.",
+      "Quando a rede cai, tudo para junto: o PDV não vende, o cartão não passa e a fila cresce no caixa. Wi-Fi fraco num canto do salão e cabo solto atrás do balcão são o tipo de problema que só aparece na hora que mais atrapalha.",
+      "O serviço de redes da AWP Systems deixa o cabeamento, o Wi-Fi e os equipamentos no lugar certo. A equipe vê como está a rede hoje, organiza os cabos e ajusta o sinal, para a conexão alcançar o salão todo e a internet segurar o movimento do dia.",
     ],
+    pain: "Internet caindo no meio do movimento, Wi-Fi que não alcança o salão, PDV parado e cartão sem passar na hora da venda.",
+    result:
+      "Internet estável no salão todo, PDV vendendo sem parar e rede pronta para o movimento de fim de semana.",
     benefits: [
       "Wi-Fi que alcança o salão todo",
       "Cabeamento organizado, sem fio solto",
@@ -551,11 +587,14 @@ export const services: ServiceDetail[] = [
       "Automação feita para a sua operação",
     ],
     eyebrow: "Inteligência artificial",
-    detailTitle: "I.A que enxerga e transforma imagem em informação",
+    detailTitle: "A câmera enxerga, o sistema entende e você decide com informação, não no achismo",
     intro: [
-      "A inteligência artificial usa as câmeras para enxergar e transformar imagem em informação, como detecção, contagem e leitura de cena. O que hoje depende só do olho humano passa a ser feito pelo sistema, na hora, sem cansaço e sem distração.",
-      "A equipe da AWP Systems estuda a sua operação e desenvolve a automação para o que você precisa, sem prometer o que não dá para medir. Cada projeto nasce do problema real da empresa, e não de uma ferramenta pronta que não cabe na sua rotina.",
+      "Tem coisa na operação que o olho humano não dá conta: contar, conferir e acompanhar tudo na mão toma tempo, cansa e deixa passar o que a câmera veria na hora. E quando a informação chega atrasada, a decisão também atrasa.",
+      "Os projetos com IA da AWP Systems usam as câmeras para transformar imagem em informação: detecção, contagem e leitura de cena, na hora. A equipe estuda a sua operação e desenvolve a automação para o que você precisa, sem prometer o que não dá para medir.",
     ],
+    pain: "Contar e conferir tudo na mão, informação chegando atrasada e decisão tomada no achismo porque ninguém viu o que aconteceu.",
+    result:
+      "Imagem virando informação na hora, contagem e detecção automáticas e decisão tomada com o número certo.",
     benefits: [
       "Câmeras que viram dados para a decisão",
       "Detecção e contagem automática, na hora",

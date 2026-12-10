@@ -122,6 +122,31 @@ function ServiceDetailPage() {
           </div>
         </section>
 
+        {(service.pain || service.result) && (
+          <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
+            <div className="grid gap-4 md:grid-cols-2">
+              {service.pain && (
+                <div className="reveal rounded-3xl border border-rose-400/30 bg-rose-500/10 p-6 sm:p-8">
+                  <p className="text-sm font-bold tracking-widest text-rose-300 uppercase">A dor</p>
+                  <p className="mt-3 text-base leading-relaxed text-rose-100 sm:text-lg">
+                    {service.pain}
+                  </p>
+                </div>
+              )}
+              {service.result && (
+                <div className="reveal rounded-3xl border border-cyan-400/30 bg-cyan-400/10 p-6 sm:p-8">
+                  <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">
+                    O resultado
+                  </p>
+                  <p className="mt-3 text-base leading-relaxed text-cyan-50 sm:text-lg">
+                    {service.result}
+                  </p>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
         <section className="border-y border-cyan-400/15 bg-[#071633]">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
             <div className="reveal max-w-3xl">
