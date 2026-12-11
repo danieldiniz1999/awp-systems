@@ -1,0 +1,1 @@
+import{t as e}from"./_slug-Cr5x_0-1.js";export{e as notFoundComponent};
