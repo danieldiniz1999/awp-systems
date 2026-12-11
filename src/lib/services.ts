@@ -72,7 +72,7 @@ export const services: ServiceDetail[] = [
     slug: "pdv",
     id: "pdv",
     icon: ShoppingCart,
-    title: "PDV para estabelecimento comercial, todos os segmentos",
+    title: "PDV",
     shortTitle: "PDV",
     image: "/images/servico-pdv.jpg",
     alt: "PDV moderno em caixa de loja atendendo cliente",

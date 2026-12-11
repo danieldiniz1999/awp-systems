@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import { getService, homeFaqs, services } from "../../lib/services";
 import { useReveal, WHATSAPP, WHATSAPP_LABEL } from "../../lib/site";
@@ -10,6 +10,10 @@ import { WhatsAppIcon } from "../../components/WhatsAppIcon";
 
 export const Route = createFileRoute("/servicos/$slug")({
   component: ServiceDetailPage,
+  notFoundComponent: ServiceNotFound,
+  beforeLoad: ({ params }) => {
+    if (!getService(params.slug)) throw notFound();
+  },
   head: ({ params }) => {
     const service = getService(params.slug);
     const title = service
@@ -18,16 +22,53 @@ export const Route = createFileRoute("/servicos/$slug")({
     const description = service
       ? service.text
       : "Serviços da AWP Systems: sistemas para bar, lanchonete, panificadora, restaurante, clínica e comércio, PDV, suporte de T.I, redes e projetos com IA.";
+    const url = `https://awpsistemas.com.br/servicos/${params.slug}`;
+    const image = service ? `https://awpsistemas.com.br${service.image}` : undefined;
     return {
       meta: [
         { title },
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
+        ...(image
+          ? [
+              { property: "og:image", content: image },
+              { name: "twitter:image", content: image },
+            ]
+          : []),
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
 });
+
+function ServiceNotFound() {
+  return (
+    <div className="min-h-screen bg-[#050d1f] text-white antialiased">
+      <SiteHeader />
+      <main className="mx-auto flex max-w-3xl flex-col items-center px-4 pt-32 pb-24 text-center sm:px-6">
+        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
+          Serviço não encontrado
+        </h1>
+        <p className="mt-4 leading-relaxed text-slate-300">
+          Essa página não existe ou o serviço mudou de endereço. Volte para a página
+          principal e use o menu superior, em Serviços, para ver os serviços da AWP Systems.
+        </p>
+        <Link
+          to="/"
+          hash="topo"
+          className="btn-glow mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 font-bold text-[#050d1f]"
+        >
+          Voltar para a página principal <ArrowRight className="h-5 w-5" />
+        </Link>
+      </main>
+      <SiteFooter />
+      <FloatingWhatsApp />
+    </div>
+  );
+}
 
 function ServiceDetailPage() {
   const { slug } = Route.useParams();
@@ -35,31 +76,12 @@ function ServiceDetailPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   useReveal();
 
-  if (!service) {
-    return (
-      <div className="min-h-screen bg-[#050d1f] text-white antialiased">
-        <SiteHeader />
-        <main className="mx-auto flex max-w-3xl flex-col items-center px-4 pt-32 pb-24 text-center sm:px-6">
-          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
-            Serviço não encontrado
-          </h1>
-          <p className="mt-4 leading-relaxed text-slate-300">
-            Essa página não existe ou o serviço mudou de endereço. Volte para a página
-            principal e use o menu superior, em Serviços, para ver os serviços da AWP Systems.
-          </p>
-          <Link
-            to="/"
-            hash="topo"
-            className="btn-glow mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 font-bold text-[#050d1f]"
-          >
-            Voltar para a página principal <ArrowRight className="h-5 w-5" />
-          </Link>
-        </main>
-        <SiteFooter />
-        <FloatingWhatsApp />
-      </div>
-    );
-  }
+  // Ao trocar de serviço sem sair da página, a primeira dúvida volta a ser a aberta.
+  useEffect(() => {
+    setOpenFaq(0);
+  }, [slug]);
+
+  if (!service) return <ServiceNotFound />;
 
   const others = services.filter((item) => item.slug !== service.slug);
   const serviceFaqs = [
@@ -115,10 +137,13 @@ function ServiceDetailPage() {
                 Próximo passo: chame no WhatsApp e conte o seu segmento.
               </p>
             </div>
-            <div className="reveal overflow-hidden rounded-3xl border border-cyan-400/20 shadow-2xl">
+            <div className="reveal aspect-[3/2] overflow-hidden rounded-3xl border border-cyan-400/20 shadow-2xl">
               <img
                 src={service.image}
                 alt={service.alt}
+                width={1920}
+                height={1280}
+                fetchPriority="high"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -206,15 +231,6 @@ function ServiceDetailPage() {
             <div className="mt-10 grid gap-6 lg:grid-cols-3">
               {service.steps.map((step) => (
                 <article key={step.n} className="card-premium reveal overflow-hidden">
-                  {step.image ? (
-                    <img
-                      src={step.image}
-                      alt={step.imageAlt ?? step.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-40 w-full object-cover"
-                    />
-                  ) : null}
                   <div className="p-6">
                     <span className="text-gradient text-3xl font-black">{step.n}</span>
                     <h3 className="mt-2 text-xl font-bold">{step.title}</h3>
@@ -230,7 +246,7 @@ function ServiceDetailPage() {
           <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16">
             <div className="reveal max-w-3xl">
               <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">
-                {service.extraTitle ?? "Na prática"}
+                Na prática
               </p>
               <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">
                 {service.extraTitle ?? "Na prática"}
@@ -252,7 +268,7 @@ function ServiceDetailPage() {
           <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16">
             <div className="reveal max-w-3xl">
               <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">
-                {service.extraTitle ?? "O que a T.I cuida"}
+                Suporte de T.I
               </p>
               <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">
                 {service.extraTitle ?? "O que a T.I cuida"}
@@ -322,9 +338,11 @@ function ServiceDetailPage() {
             {serviceFaqs.map((faq, index) => (
               <div key={faq.q} className="card-premium reveal overflow-hidden !rounded-2xl">
                 <button
+                  type="button"
                   className="flex w-full items-center justify-between gap-3 p-4 text-left sm:p-5"
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
                   aria-expanded={openFaq === index}
+                  aria-controls={`faq-servico-${index}`}
                 >
                   <span className="text-sm font-bold sm:text-base">{faq.q}</span>
                   <ChevronDown
@@ -332,7 +350,10 @@ function ServiceDetailPage() {
                   />
                 </button>
                 {openFaq === index && (
-                  <p className="px-4 pb-5 text-sm leading-relaxed text-slate-300 sm:px-5">
+                  <p
+                    id={`faq-servico-${index}`}
+                    className="px-4 pb-5 text-sm leading-relaxed text-slate-300 sm:px-5"
+                  >
                     {faq.a}
                   </p>
                 )}
@@ -361,7 +382,7 @@ function ServiceDetailPage() {
             >
               <WhatsAppIcon className="h-6 w-6" /> {WHATSAPP_LABEL}
             </a>
-            <p className="mt-4 text-sm text-cyan-100">WhatsApp da AWP Systems: {WHATSAPP_LABEL}</p>
+            <p className="mt-4 text-sm text-white">WhatsApp da AWP Systems: {WHATSAPP_LABEL}</p>
           </div>
         </section>
 

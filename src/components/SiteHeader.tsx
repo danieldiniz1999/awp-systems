@@ -55,7 +55,7 @@ export function SiteHeader() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-cyan-400/15 bg-[#050d1f]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-[72px] sm:px-6">
         <Link to="/" hash="topo" className="flex items-center gap-3">
-          <img src="/logo-v2.png" alt="AWP Systems" className="h-9 w-auto sm:h-11" />
+          <img src="/logo-v2.png" alt="AWP Systems" width={440} height={119} className="h-9 w-auto sm:h-11" />
         </Link>
         <nav className="hidden items-center gap-7 text-sm font-medium text-slate-300 lg:flex">
           <div
@@ -69,6 +69,7 @@ export function SiteHeader() {
               onClick={() => setDropdownOpen(true)}
               aria-expanded={dropdownOpen}
               aria-haspopup="true"
+              aria-controls="menu-servicos-desktop"
               className="flex items-center gap-1.5 transition hover:text-cyan-300"
             >
               Serviços
@@ -77,7 +78,7 @@ export function SiteHeader() {
               />
             </button>
             {dropdownOpen && (
-              <div className="absolute top-full left-1/2 w-[30rem] -translate-x-1/2 pt-3">
+              <div id="menu-servicos-desktop" className="absolute top-full left-1/2 w-[30rem] -translate-x-1/2 pt-3">
                 <div className="overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#071633] shadow-2xl shadow-black/50">
                   <div className="grid grid-flow-col grid-rows-5">
                     {services.map((service) => (
@@ -125,13 +126,14 @@ export function SiteHeader() {
 
       {/* Menu superior no celular e no tablet, sem hambúrguer: barra com rolagem lateral e lista de serviços ao tocar em Serviços. */}
       <nav ref={mobileNavRef} className="border-t border-white/10 lg:hidden">
-        <div className="flex items-center gap-5 overflow-x-auto px-4 py-2.5 text-sm font-medium whitespace-nowrap text-slate-300 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex items-center gap-5 overflow-x-auto px-4 text-sm font-medium whitespace-nowrap text-slate-300 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button
             type="button"
             onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
             aria-expanded={mobileServicesOpen}
             aria-haspopup="true"
-            className="flex shrink-0 items-center gap-1.5 font-bold text-white"
+            aria-controls="menu-servicos-celular"
+            className="flex min-h-11 shrink-0 items-center gap-1.5 font-bold text-white"
           >
             Serviços
             <ChevronDown
@@ -139,20 +141,20 @@ export function SiteHeader() {
             />
           </button>
           {anchorItems.map((item) => (
-            <Link key={item.hash} to="/" hash={item.hash} className="shrink-0 transition hover:text-cyan-300">
+            <Link key={item.hash} to="/" hash={item.hash} className="flex min-h-11 shrink-0 items-center transition hover:text-cyan-300">
               {item.label}
             </Link>
           ))}
         </div>
         {mobileServicesOpen && (
-          <div className="max-h-[calc(100vh-9rem)] overflow-y-auto border-t border-white/10 bg-[#050d1f] px-4 py-3">
+          <div id="menu-servicos-celular" className="max-h-[calc(100vh-9rem)] overflow-y-auto border-t border-white/10 bg-[#050d1f] px-4 py-3">
             <div className="grid gap-1">
               {services.map((service) => (
                 <Link
                   key={service.slug}
                   to="/servicos/$slug"
                   params={{ slug: service.slug }}
-                  className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm text-slate-300 transition hover:bg-cyan-400/10 hover:text-white"
+                  className="flex min-h-11 items-center gap-3 rounded-xl px-2 py-2.5 text-sm text-slate-300 transition hover:bg-cyan-400/10 hover:text-white"
                 >
                   <service.icon className="h-4 w-4 shrink-0 text-cyan-300" />
                   {service.title}

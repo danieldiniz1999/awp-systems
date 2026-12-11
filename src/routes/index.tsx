@@ -1,5 +1,5 @@
 import { createFileRoute, useLocation } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -12,7 +12,7 @@ import {
   Store,
   Wrench,
 } from "lucide-react";
-import { homeFaqs } from "../lib/services";
+import { homeFaqs, services } from "../lib/services";
 import { useReveal, WHATSAPP, WHATSAPP_LABEL } from "../lib/site";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
@@ -29,7 +29,18 @@ export const Route = createFileRoute("/")({
         content:
           "AWP Systems: sistemas para bar e jantinha, lanchonete, panificadora, restaurante, clínica e comércio, com PDV, suporte de T.I, redes e projetos com IA.",
       },
+      { property: "og:title", content: "AWP Systems, software, PDV e T.I para o seu comércio" },
+      {
+        property: "og:description",
+        content:
+          "Sistemas para bar, lanchonete, panificadora, restaurante, clínica e comércio, com PDV, suporte de T.I, redes e projetos com IA.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://awpsistemas.com.br/" },
+      { property: "og:image", content: "https://awpsistemas.com.br/videos/hero-poster.jpg" },
+      { name: "twitter:image", content: "https://awpsistemas.com.br/videos/hero-poster.jpg" },
     ],
+    links: [{ rel: "canonical", href: "https://awpsistemas.com.br/" }],
   }),
 });
 
@@ -75,7 +86,15 @@ const faqs = [0, 7, 10, 12]
 function Index() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const location = useLocation();
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
   useReveal();
+
+  // Quem pede menos movimento no aparelho vê só a imagem da hero, sem o vídeo rodando.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heroVideoRef.current?.pause();
+    }
+  }, []);
 
   useEffect(() => {
     if (location.hash) {
@@ -89,8 +108,12 @@ function Index() {
       <SiteHeader />
 
       <main id="topo">
-        <section className="relative overflow-hidden pt-32 pb-12 sm:pt-36 sm:pb-16 lg:pt-28">
+        <section
+          className="relative overflow-hidden bg-cover bg-center pt-32 pb-12 sm:pt-36 sm:pb-16 lg:pt-28"
+          style={{ backgroundImage: "url(/videos/hero-poster.jpg)" }}
+        >
           <video
+            ref={heroVideoRef}
             className="absolute inset-0 h-full w-full object-cover"
             src="/videos/hero.mp4"
             poster="/videos/hero-poster.jpg"
@@ -166,20 +189,9 @@ function Index() {
           <div className="reveal mt-10">
             <p className="text-sm font-bold tracking-widest text-cyan-300 uppercase">O que a AWP fornece</p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {[
-                "PDV",
-                "Projetos com IA",
-                "Redes",
-                "Sistema para Bar e Jantinha",
-                "Sistema para Clínica",
-                "Sistema para Comércio",
-                "Sistema para Lanchonete",
-                "Sistema para Panificadora",
-                "Sistema para Restaurante",
-                "Suporte de T.I",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 font-medium">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" /> {item}
+              {services.map((service) => (
+                <li key={service.slug} className="flex items-start gap-3 font-medium">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" /> {service.title}
                 </li>
               ))}
             </ul>
@@ -192,7 +204,7 @@ function Index() {
         <section id="cases" className="bg-white py-12 text-[#050d1f] sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="reveal max-w-3xl">
-              <p className="text-sm font-bold tracking-widest text-cyan-600 uppercase">Cases</p>
+              <p className="text-sm font-bold tracking-widest text-cyan-700 uppercase">Cases</p>
               <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">Quem usa, conta como ficou a rotina</h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
                 Restaurante, padaria, loja e comércio. Estes são alguns dos clientes que usam a AWP Systems todos os dias.
@@ -201,7 +213,7 @@ function Index() {
             <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {testimonials.map((item) => (
                 <figure key={item.name} className="card-premium card-light reveal flex flex-col !bg-white p-4 sm:p-5">
-                  <div className="flex gap-1 text-amber-400" aria-label="Avaliação com 5 estrelas">
+                  <div className="flex gap-1 text-amber-400" role="img" aria-label="Avaliação com 5 estrelas">
                     {[0, 1, 2, 3, 4].map((star) => (
                       <Star key={star} className="h-4 w-4 fill-amber-400" />
                     ))}
@@ -229,15 +241,17 @@ function Index() {
             {faqs.map((faq, index) => (
               <div key={faq.q} className="card-premium reveal overflow-hidden !rounded-2xl">
                 <button
+                  type="button"
                   className="flex w-full items-center justify-between gap-3 p-4 text-left sm:p-5"
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
                   aria-expanded={openFaq === index}
+                  aria-controls={`faq-home-${index}`}
                 >
                   <span className="text-sm font-bold sm:text-base">{faq.q}</span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-cyan-300 transition-transform duration-300 ${openFaq === index ? "rotate-180" : ""}`} />
                 </button>
                 {openFaq === index && (
-                  <p className="px-4 pb-5 text-sm leading-relaxed text-slate-300 sm:px-5">{faq.a}</p>
+                  <p id={`faq-home-${index}`} className="px-4 pb-5 text-sm leading-relaxed text-slate-300 sm:px-5">{faq.a}</p>
                 )}
               </div>
             ))}
@@ -261,7 +275,7 @@ function Index() {
             >
               <WhatsAppIcon className="h-6 w-6" /> {WHATSAPP_LABEL}
             </a>
-            <p className="mt-4 text-sm text-cyan-100">WhatsApp da AWP Systems: {WHATSAPP_LABEL}</p>
+            <p className="mt-4 text-sm text-white">WhatsApp da AWP Systems: {WHATSAPP_LABEL}</p>
             <div className="mx-auto mt-8 grid max-w-2xl gap-3 text-left sm:grid-cols-3">
               {[
                 { icon: Server, label: "PDV" },

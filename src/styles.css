@@ -282,6 +282,15 @@ body {
 .btn-glow:active {
   transform: scale(0.98);
 }
+/* Âncoras do menu param abaixo do cabeçalho fixo, sem esconder o título da seção. */
+html {
+  scroll-padding-top: 7.5rem;
+}
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+}
 .reveal {
   opacity: 0;
   transform: translateY(28px);

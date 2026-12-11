@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer className="border-t border-white/10 bg-[#03081a]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
-          <img src="/logo-v2.png" alt="AWP Systems" className="h-12 w-auto" />
+          <img src="/logo-v2.png" alt="AWP Systems" width={440} height={119} className="h-12 w-auto" />
           <p className="mt-4 max-w-sm leading-relaxed text-slate-400">
             Sistemas para bar e jantinha, lanchonete, panificadora, restaurante, clínica e
             comércio, com PDV, suporte de T.I, redes e projetos com IA.
@@ -40,13 +40,13 @@ export function SiteFooter() {
           >
             {WHATSAPP_LABEL}
           </a>
-          <p className="mt-4 text-sm text-slate-500">
+          <p className="mt-4 text-sm text-slate-400">
             Fale direto com a equipe e conte o que mais trava na sua operação.
           </p>
         </div>
       </div>
-      <div className="border-t border-white/10 py-5 text-center text-sm text-slate-500">
-        © 2026 AWP Systems. Todos os direitos reservados.
+      <div className="border-t border-white/10 py-5 text-center text-sm text-slate-400">
+        © {new Date().getFullYear()} AWP Systems. Todos os direitos reservados.
       </div>
     </footer>
   );
