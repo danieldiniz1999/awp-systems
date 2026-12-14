@@ -23,6 +23,11 @@ export type SiteEvent = {
   tipo: "visita" | "whatsapp" | "formulario";
   pagina: string;
   servico: string | null;
+  origem: string | null;
+  dispositivo: string | null;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
   created_at: string;
 };
 
@@ -101,7 +106,7 @@ async function selectRows<T>(path: string, token: string): Promise<T[]> {
 
 export function fetchEvents(token: string) {
   return selectRows<SiteEvent>(
-    "events?select=tipo,pagina,servico,created_at&order=created_at.desc&limit=10000",
+    "events?select=tipo,pagina,servico,origem,dispositivo,utm_source,utm_medium,utm_campaign,created_at&order=created_at.desc&limit=10000",
     token,
   );
 }
@@ -144,4 +149,41 @@ export async function panelUsers(
   const data = (await res.json().catch(() => ({}))) as { users?: PanelUser[]; erro?: string };
   if (!res.ok) throw new Error(data.erro ?? "Não consegui concluir. Tenta de novo.");
   return data;
+}
+
+export type ManualConversion = {
+  id: string;
+  data: string;
+  servico: string;
+  quantidade: number;
+  observacao: string | null;
+  criado_por: string | null;
+  created_at: string;
+};
+
+export function fetchManualConversions(token: string) {
+  return selectRows<ManualConversion>(
+    "conversoes_manuais?select=id,data,servico,quantidade,observacao,criado_por,created_at&order=data.desc,created_at.desc&limit=1000",
+    token,
+  );
+}
+
+export async function insertManualConversion(
+  token: string,
+  row: { data: string; servico: string; quantidade: number; observacao: string | null; criado_por: string },
+) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/conversoes_manuais`, {
+    method: "POST",
+    headers: { ...headers(token), Prefer: "return=minimal" },
+    body: JSON.stringify(row),
+  });
+  if (!res.ok) throw new Error(`conversao: ${res.status}`);
+}
+
+export async function deleteManualConversion(token: string, id: string) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/conversoes_manuais?id=eq.${id}`, {
+    method: "DELETE",
+    headers: headers(token),
+  });
+  if (!res.ok) throw new Error(`conversao delete: ${res.status}`);
 }

@@ -29,7 +29,23 @@ export function Tracking() {
     if (pagina.startsWith("/painel")) return;
     const slug = pagina.match(/^\/servicos\/([^/]+)/)?.[1];
     const servico = slug ? (getService(slug)?.title ?? null) : null;
-    void insertRow("events", { tipo: "visita", pagina, servico }).catch(() => {});
+    const params = new URLSearchParams(window.location.search);
+    let origem = "direto";
+    try {
+      if (document.referrer) origem = new URL(document.referrer).hostname.replace(/^www\./, "");
+    } catch {
+      origem = "direto";
+    }
+    void insertRow("events", {
+      tipo: "visita",
+      pagina,
+      servico,
+      origem,
+      dispositivo: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "celular" : "computador",
+      utm_source: params.get("utm_source"),
+      utm_medium: params.get("utm_medium"),
+      utm_campaign: params.get("utm_campaign"),
+    }).catch(() => {});
     window.fbq?.("track", "PageView");
     window.gtag?.("event", "page_view", { page_path: pagina });
   }, [location.pathname]);
