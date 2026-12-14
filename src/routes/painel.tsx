@@ -46,7 +46,7 @@ export const Route = createFileRoute("/painel")({
   component: PainelPage,
   head: () => ({
     meta: [
-      { title: "Painel | AWP Systems" },
+      { title: "Painel ADM | AWP Systems" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
