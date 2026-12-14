@@ -157,10 +157,30 @@ function LoginForm({ onLogin }: { onLogin: (s: PanelSession) => void }) {
   );
 }
 
+function detalhesLead(lead: Lead): [string, string][] {
+  const partes = (lead.origem ?? "").split(" | ").map((parte) => parte.trim());
+  const pagina = partes[0] || "-";
+  const extras = new Map<string, string>();
+  for (const parte of partes.slice(1)) {
+    const separador = parte.indexOf(": ");
+    if (separador > 0) extras.set(parte.slice(0, separador), parte.slice(separador + 2));
+  }
+  const linhas: [string, string][] = [
+    ["Telefone", formatarTelefone(lead.telefone)],
+    ["Segmento", lead.segmento],
+  ];
+  if (extras.get("Empresa")) linhas.push(["Empresa", extras.get("Empresa")!]);
+  if (extras.get("Cidade")) linhas.push(["Cidade", extras.get("Cidade")!]);
+  if (extras.get("Mensagem")) linhas.push(["O que a pessoa precisa", extras.get("Mensagem")!]);
+  linhas.push(["Página de onde veio", pagina]);
+  return linhas;
+}
+
 function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () => void }) {
   const [tela, setTela] = useState<Tela>("geral");
   const [events, setEvents] = useState<SiteEvent[]>([]);
   const [leads, setLeads] = useState<Lead[]>([]);
+  const [leadAberto, setLeadAberto] = useState<Lead | null>(null);
   const [config, setConfig] = useState<SiteConfig>({ meta_pixel_id: null, google_tag_id: null });
   const [periodo, setPeriodo] = useState<Periodo>(30);
   const [mes, setMes] = useState("");
@@ -485,8 +505,8 @@ function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () 
         ))}
       </div>
       {tipoGrafico === "barras" && (
-        <div className="mt-6 flex h-44 items-end gap-1.5 sm:gap-2">
-          {ultimosDias.map((dia, i) => (
+        <div className={`mt-6 flex items-end gap-1.5 sm:gap-2 ${ultimosDias.length > 14 ? "h-52" : "h-44"}`}>
+          {ultimosDias.map((dia) => (
             <div key={dia.label} className="flex flex-1 flex-col items-center gap-2">
               <div className="flex h-36 w-full items-end justify-center gap-1">
                 <div
@@ -500,8 +520,14 @@ function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () 
                   style={{ height: `${Math.max(3, (dia.conversoes / maxDia) * 100)}%` }}
                 />
               </div>
-              <span className="text-[10px] font-bold text-slate-400">
-                {ultimosDias.length <= 14 || i % 3 === 0 ? dia.label : ""}
+              <span
+                className={`whitespace-nowrap font-bold text-slate-400 ${
+                  ultimosDias.length > 14
+                    ? "-rotate-45 text-[9px]"
+                    : "text-[10px]"
+                }`}
+              >
+                {dia.label}
               </span>
             </div>
           ))}
@@ -820,30 +846,31 @@ function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () 
           ) : (
             <ul className="mt-4 grid gap-3">
               {leads.map((lead) => (
-                <li
-                  key={lead.id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3"
-                >
-                  <div>
-                    <p className="font-black">{lead.nome}</p>
-                    <p className="text-sm text-slate-300">
-                      {lead.segmento} ·{" "}
-                      {new Date(lead.created_at).toLocaleString("pt-BR", {
-                        day: "2-digit",
-                        month: "2-digit",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </p>
-                  </div>
-                  <a
-                    href={`https://wa.me/55${lead.telefone.replace(/\D/g, "")}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-2 text-sm font-black text-[#050d1f] transition hover:brightness-110"
+                <li key={lead.id}>
+                  <button
+                    type="button"
+                    onClick={() => setLeadAberto(lead)}
+                    className="flex w-full flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-left transition hover:border-cyan-300/40 hover:bg-white/10"
                   >
-                    <MessageCircle className="h-4 w-4" /> {lead.telefone}
-                  </a>
+                    <div>
+                      <p className="font-black">{lead.nome}</p>
+                      <p className="text-sm text-slate-300">
+                        {lead.segmento} ·{" "}
+                        {new Date(lead.created_at).toLocaleString("pt-BR", {
+                          day: "2-digit",
+                          month: "2-digit",
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </p>
+                      <p className="mt-0.5 text-xs font-bold text-cyan-300">
+                        Toque para ver os dados completos
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-2 text-sm font-black text-[#050d1f]">
+                      <MessageCircle className="h-4 w-4" /> {formatarTelefone(lead.telefone)}
+                    </span>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -1014,6 +1041,58 @@ function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () 
           </form>
         </section>
       )}
+      {leadAberto && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 backdrop-blur-sm sm:items-center"
+          onClick={() => setLeadAberto(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-3xl border border-white/15 bg-[#0a1730] p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h3 className="text-xl font-black">{leadAberto.nome}</h3>
+                <p className="mt-1 text-sm text-slate-300">
+                  {new Date(leadAberto.created_at).toLocaleString("pt-BR", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLeadAberto(null)}
+                aria-label="Fechar"
+                className="rounded-full border border-white/20 px-3 py-1.5 text-sm font-black transition hover:bg-white/10"
+              >
+                ✕
+              </button>
+            </div>
+            <dl className="mt-5 grid gap-3 text-sm">
+              {detalhesLead(leadAberto).map(([rotulo, valor]) => (
+                <div key={rotulo} className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                  <dt className="text-xs font-black uppercase tracking-wide text-cyan-300">{rotulo}</dt>
+                  <dd className="mt-1 font-bold leading-relaxed">{valor}</dd>
+                </div>
+              ))}
+            </dl>
+            <a
+              href={`https://wa.me/55${leadAberto.telefone.replace(/\D/g, "")}?text=${encodeURIComponent(
+                `Olá, ${leadAberto.nome.trim().split(" ")[0]}! Aqui é da AWP Systems. Recebemos seu contato pelo site sobre ${leadAberto.segmento}. Posso te passar mais informações?`,
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#25d366] px-6 py-3.5 text-sm font-black text-[#050d1f] transition hover:brightness-110"
+            >
+              <MessageCircle className="h-5 w-5" /> Chamar no WhatsApp
+            </a>
+          </div>
+        </div>
+      )}
     </Shell>
   );
 }
@@ -1126,10 +1205,17 @@ function GraficoLinha({
           </g>
         ))}
       </svg>
-      <div className="flex justify-between text-[10px] font-bold text-slate-400">
-        <span>{dias[0]?.label}</span>
-        <span>{dias[Math.floor(dias.length / 2)]?.label}</span>
-        <span>{dias[dias.length - 1]?.label}</span>
+      <div className={`mt-1 flex ${dias.length > 14 ? "h-10 items-start" : ""}`}>
+        {dias.map((dia) => (
+          <span
+            key={dia.label}
+            className={`flex-1 whitespace-nowrap text-center font-bold text-slate-400 ${
+              dias.length > 14 ? "-rotate-45 text-[9px]" : "text-[10px]"
+            }`}
+          >
+            {dia.label}
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -1186,3 +1272,11 @@ function GraficoRosca({ itens }: { itens: [string, { visitas: number; conversoes
     </div>
   );
 }
+
+function formatarTelefone(telefone: string): string {
+  const d = telefone.replace(/\D/g, "");
+  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return telefone;
+}
+

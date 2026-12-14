@@ -14,6 +14,9 @@ export function LeadForm({ defaultSegmento }: { defaultSegmento?: string }) {
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
   const [segmento, setSegmento] = useState(defaultSegmento ?? "");
+  const [empresa, setEmpresa] = useState("");
+  const [cidade, setCidade] = useState("");
+  const [mensagem, setMensagem] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [erro, setErro] = useState("");
 
@@ -26,11 +29,18 @@ export function LeadForm({ defaultSegmento }: { defaultSegmento?: string }) {
     setErro("");
     setStatus("sending");
     try {
+      const limpar = (valor: string, max: number) =>
+        valor.replace(/[|\r\n]+/g, " ").trim().slice(0, max);
+      const extras = [
+        empresa.trim() && `Empresa: ${limpar(empresa, 80)}`,
+        cidade.trim() && `Cidade: ${limpar(cidade, 60)}`,
+        mensagem.trim() && `Mensagem: ${limpar(mensagem, 300)}`,
+      ].filter(Boolean);
       await insertRow("leads", {
         nome: nome.trim(),
         telefone: digits,
         segmento,
-        origem: window.location.pathname,
+        origem: [window.location.pathname, ...extras].join(" | "),
       });
       trackConversion("formulario", segmento);
       setStatus("done");
@@ -63,7 +73,7 @@ export function LeadForm({ defaultSegmento }: { defaultSegmento?: string }) {
     >
       <h3 className="text-center text-xl font-black">Prefere que a gente te chame?</h3>
       <p className="mt-2 text-center text-sm leading-relaxed text-cyan-50">
-        Deixa nome, telefone e segmento. A equipe da AWP Systems entra em contato com você.
+        Deixa seus dados rapidinho. A equipe da AWP Systems entra em contato com você.
       </p>
       <div className="mt-5 grid gap-3">
         <label className="grid gap-1.5 text-sm font-bold">
@@ -99,6 +109,39 @@ export function LeadForm({ defaultSegmento }: { defaultSegmento?: string }) {
               ...services.map((service) => ({ value: service.title, label: service.title })),
               { value: "Outro segmento", label: "Outro segmento" },
             ]}
+          />
+        </label>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="grid gap-1.5 text-sm font-bold">
+            Nome da empresa
+            <input
+              value={empresa}
+              onChange={(e) => setEmpresa(e.target.value)}
+              placeholder="Seu negócio"
+              autoComplete="organization"
+              className={inputClass}
+            />
+          </label>
+          <label className="grid gap-1.5 text-sm font-bold">
+            Cidade
+            <input
+              value={cidade}
+              onChange={(e) => setCidade(e.target.value)}
+              placeholder="Sua cidade"
+              autoComplete="address-level2"
+              className={inputClass}
+            />
+          </label>
+        </div>
+        <label className="grid gap-1.5 text-sm font-bold">
+          O que você precisa? <span className="font-normal text-cyan-100">(opcional)</span>
+          <textarea
+            value={mensagem}
+            onChange={(e) => setMensagem(e.target.value)}
+            placeholder="Conta rapidinho o que você procura"
+            rows={2}
+            maxLength={300}
+            className={`${inputClass} resize-none`}
           />
         </label>
       </div>
