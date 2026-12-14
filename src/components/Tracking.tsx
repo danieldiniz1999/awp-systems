@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
-import { fetchConfig, insertRow, type SiteConfig } from "../lib/supabase";
+import { fetchConfig, hasPanelSession, insertRow, type SiteConfig } from "../lib/supabase";
 import { getService } from "../lib/services";
 
 /**
@@ -26,7 +26,7 @@ export function Tracking() {
 
   useEffect(() => {
     const pagina = location.pathname;
-    if (pagina.startsWith("/painel")) return;
+    if (pagina.startsWith("/painel") || hasPanelSession()) return;
     const slug = pagina.match(/^\/servicos\/([^/]+)/)?.[1];
     const servico = slug ? (getService(slug)?.title ?? null) : null;
     const params = new URLSearchParams(window.location.search);

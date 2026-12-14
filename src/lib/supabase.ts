@@ -187,3 +187,9 @@ export async function deleteManualConversion(token: string, id: string) {
   });
   if (!res.ok) throw new Error(`conversao delete: ${res.status}`);
 }
+
+
+/** Quem já entrou no painel neste aparelho não conta visita nem conversão. */
+export function hasPanelSession(): boolean {
+  return loadSession() !== null;
+}

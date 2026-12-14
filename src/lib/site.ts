@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "@tanstack/react-router";
-import { insertRow } from "./supabase";
+import { hasPanelSession, insertRow } from "./supabase";
 import { getService } from "./services";
 
 export const WHATSAPP_NUMBER = "5562993415011";
@@ -28,6 +28,7 @@ declare global {
  * configurados no painel. Nunca trava a navegação: se falhar, segue o clique.
  */
 export function trackConversion(tipo: "whatsapp" | "formulario", servico?: string | null) {
+  if (hasPanelSession()) return;
   try {
     const pagina = window.location.pathname;
     const slug = pagina.match(/^\/servicos\/([^/]+)/)?.[1];
