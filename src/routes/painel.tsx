@@ -402,7 +402,7 @@ function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () 
     { id: "conversoes", label: "Conversões", icon: TrendingUp },
     { id: "leads", label: "Leads", icon: Users },
     { id: "acessos", label: "Acessos", icon: ShieldCheck },
-    { id: "tags", label: "Pixel e tag", icon: Settings2 },
+    { id: "tags", label: "Pixel e Tag", icon: Settings2 },
   ];
 
   const grafico = (
