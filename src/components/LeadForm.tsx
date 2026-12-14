@@ -3,6 +3,7 @@ import { CheckCircle2, Send } from "lucide-react";
 import { services } from "../lib/services";
 import { insertRow } from "../lib/supabase";
 import { trackConversion } from "../lib/site";
+import { ModernSelect } from "./modern-controls";
 
 /**
  * Formulário curto de contato (nome, telefone, segmento), alternativa ao
@@ -88,19 +89,17 @@ export function LeadForm({ defaultSegmento }: { defaultSegmento?: string }) {
         </label>
         <label className="grid gap-1.5 text-sm font-bold">
           Segmento
-          <select
+          <ModernSelect
+            variant="light"
             value={segmento}
-            onChange={(e) => setSegmento(e.target.value)}
-            className={inputClass}
-          >
-            <option value="">Escolha o segmento</option>
-            {services.map((service) => (
-              <option key={service.slug} value={service.title}>
-                {service.title}
-              </option>
-            ))}
-            <option value="Outro segmento">Outro segmento</option>
-          </select>
+            onChange={setSegmento}
+            placeholder="Escolha o segmento"
+            ariaLabel="Segmento"
+            options={[
+              ...services.map((service) => ({ value: service.title, label: service.title })),
+              { value: "Outro segmento", label: "Outro segmento" },
+            ]}
+          />
         </label>
       </div>
       {erro && <p className="mt-3 text-center text-sm font-bold text-amber-200">{erro}</p>}

@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import {
+  AreaChart,
   BarChart3,
   CalendarDays,
+  ChartPie,
+  LineChart,
   Clock,
   Eye,
   FileText,
@@ -41,6 +44,7 @@ import {
   type SiteEvent,
 } from "../lib/supabase";
 import { services } from "../lib/services";
+import { ModernDate, ModernSelect } from "../components/modern-controls";
 
 export const Route = createFileRoute("/painel")({
   component: PainelPage,
@@ -160,6 +164,7 @@ function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () 
   const [config, setConfig] = useState<SiteConfig>({ meta_pixel_id: null, google_tag_id: null });
   const [periodo, setPeriodo] = useState<Periodo>(30);
   const [mes, setMes] = useState("");
+  const [tipoGrafico, setTipoGrafico] = useState<"barras" | "linhas" | "area" | "rosca">("barras");
   const [erro, setErro] = useState("");
   const [salvo, setSalvo] = useState("");
   const [acessos, setAcessos] = useState<PanelUser[]>([]);
@@ -232,10 +237,15 @@ function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () 
 
   const ultimosDias = useMemo(() => {
     const dias: { label: string; visitas: number; conversoes: number }[] = [];
-    for (let i = 13; i >= 0; i--) {
-      const dia = new Date();
+    const totalDias = mes
+      ? new Date(Number(mes.slice(0, 4)), Number(mes.slice(5, 7)), 0).getDate()
+      : periodo;
+    for (let i = totalDias - 1; i >= 0; i--) {
+      const dia = mes
+        ? new Date(Number(mes.slice(0, 4)), Number(mes.slice(5, 7)) - 1, totalDias - i)
+        : new Date();
       dia.setHours(0, 0, 0, 0);
-      dia.setDate(dia.getDate() - i);
+      if (!mes) dia.setDate(dia.getDate() - i);
       const fim = dia.getTime() + 24 * 60 * 60 * 1000;
       const doDia = events.filter((e) => {
         const t = new Date(e.created_at).getTime();
@@ -251,7 +261,7 @@ function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () 
       });
     }
     return dias;
-  }, [events, conversoesManuais]);
+  }, [events, conversoesManuais, periodo, mes]);
   const maxDia = Math.max(1, ...ultimosDias.map((d) => d.visitas));
 
   const hoje = new Date().toISOString().slice(0, 10);
@@ -405,33 +415,102 @@ function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () 
     { id: "tags", label: "Pixel e Tag", icon: Settings2 },
   ];
 
+  const tituloGrafico = mes
+    ? new Date(`${mes}-02T12:00:00`).toLocaleDateString("pt-BR", { month: "long", year: "numeric" })
+    : `Últimos ${periodo} dias`;
   const grafico = (
     <section className={cardClass}>
-      <h2 className="flex items-center gap-2 text-lg font-black">
-        <BarChart3 className="h-5 w-5 text-cyan-300" /> Últimos 14 dias
-      </h2>
-      <p className="mt-1 text-sm text-slate-300">
-        Barra azul: visitas ao site. Barra verde: conversões que você informou no painel.
-      </p>
-      <div className="mt-6 flex h-40 items-end gap-1.5 sm:gap-3">
-        {ultimosDias.map((dia) => (
-          <div key={dia.label} className="flex flex-1 flex-col items-center gap-2">
-            <div className="flex h-32 w-full items-end justify-center gap-1">
-              <div
-                title={`${dia.label}: ${dia.visitas} visitas`}
-                className="w-2.5 rounded-t bg-cyan-400 sm:w-4"
-                style={{ height: `${Math.max(3, (dia.visitas / maxDia) * 100)}%` }}
-              />
-              <div
-                title={`${dia.label}: ${dia.conversoes} conversões`}
-                className="w-2.5 rounded-t bg-emerald-400 sm:w-4"
-                style={{ height: `${Math.max(3, (dia.conversoes / maxDia) * 100)}%` }}
-              />
-            </div>
-            <span className="text-[10px] font-bold text-slate-400">{dia.label}</span>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h2 className="flex items-center gap-2 text-lg font-black capitalize">
+            <BarChart3 className="h-5 w-5 text-cyan-300" /> {tituloGrafico}
+          </h2>
+          <p className="mt-1 text-sm text-slate-300">
+            Azul: visitas ao site. Verde: conversões que você informou no painel.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {([
+            { valor: 7 as Periodo, label: "07 dias" },
+            { valor: 14 as Periodo, label: "14 dias" },
+            { valor: 30 as Periodo, label: "30 dias" },
+          ]).map((opcao) => (
+            <button
+              key={opcao.label}
+              type="button"
+              onClick={() => {
+                setPeriodo(opcao.valor);
+                setMes("");
+              }}
+              className={`rounded-full px-4 py-2 text-sm font-bold transition ${
+                !mes && periodo === opcao.valor
+                  ? "bg-gradient-to-r from-sky-500 to-cyan-400 text-[#050d1f]"
+                  : "border border-white/20 hover:bg-white/10"
+              }`}
+            >
+              {opcao.label}
+            </button>
+          ))}
+          <div className="w-48">
+            <ModernSelect
+              pill
+              value={mes}
+              onChange={setMes}
+              placeholder="Filtrar por mês"
+              ariaLabel="Filtrar por mês"
+              options={[{ value: "", label: "Filtrar por mês" }, ...ultimosMeses().map((m) => ({ value: m.valor, label: m.label }))]}
+            />
           </div>
+        </div>
+      </div>
+      <div className="mt-5 flex flex-wrap gap-2">
+        {([
+          { id: "barras" as const, label: "Barras", icon: BarChart3 },
+          { id: "linhas" as const, label: "Linhas", icon: LineChart },
+          { id: "area" as const, label: "Área", icon: AreaChart },
+          { id: "rosca" as const, label: "Rosca", icon: ChartPie },
+        ]).map((tipo) => (
+          <button
+            key={tipo.id}
+            type="button"
+            onClick={() => setTipoGrafico(tipo.id)}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition ${
+              tipoGrafico === tipo.id
+                ? "bg-white text-[#050d1f]"
+                : "border border-white/20 hover:bg-white/10"
+            }`}
+          >
+            <tipo.icon className="h-4 w-4" /> {tipo.label}
+          </button>
         ))}
       </div>
+      {tipoGrafico === "barras" && (
+        <div className="mt-6 flex h-44 items-end gap-1.5 sm:gap-2">
+          {ultimosDias.map((dia, i) => (
+            <div key={dia.label} className="flex flex-1 flex-col items-center gap-2">
+              <div className="flex h-36 w-full items-end justify-center gap-1">
+                <div
+                  title={`${dia.label}: ${dia.visitas} visitas`}
+                  className="w-2.5 rounded-t bg-gradient-to-t from-sky-600 to-cyan-300 sm:w-4"
+                  style={{ height: `${Math.max(3, (dia.visitas / maxDia) * 100)}%` }}
+                />
+                <div
+                  title={`${dia.label}: ${dia.conversoes} conversões`}
+                  className="w-2.5 rounded-t bg-gradient-to-t from-emerald-600 to-emerald-300 sm:w-4"
+                  style={{ height: `${Math.max(3, (dia.conversoes / maxDia) * 100)}%` }}
+                />
+              </div>
+              <span className="text-[10px] font-bold text-slate-400">
+                {ultimosDias.length <= 14 || i % 3 === 0 ? dia.label : ""}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+      {(tipoGrafico === "linhas" || tipoGrafico === "area") && (
+        <GraficoLinha dias={ultimosDias} max={maxDia} area={tipoGrafico === "area"} />
+      )}
+      {tipoGrafico === "rosca" && <GraficoRosca itens={porServico} />}
     </section>
   );
 
@@ -513,48 +592,6 @@ function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () 
         </p>
       )}
 
-      {(tela === "geral" || tela === "visitas" || tela === "conversoes") && (
-        <div className="mt-6 flex flex-wrap items-center gap-2">
-          {([
-            { valor: 7 as Periodo, label: "07 dias" },
-            { valor: 14 as Periodo, label: "14 dias" },
-            { valor: 30 as Periodo, label: "30 dias" },
-          ]).map((opcao) => (
-            <button
-              key={opcao.label}
-              type="button"
-              onClick={() => {
-                setPeriodo(opcao.valor);
-                setMes("");
-              }}
-              className={`rounded-full px-4 py-2 text-sm font-bold transition ${
-                !mes && periodo === opcao.valor
-                  ? "bg-gradient-to-r from-sky-500 to-cyan-400 text-[#050d1f]"
-                  : "border border-white/20 hover:bg-white/10"
-              }`}
-            >
-              {opcao.label}
-            </button>
-          ))}
-          <select
-            value={mes}
-            onChange={(e) => setMes(e.target.value)}
-            aria-label="Filtrar por mês"
-            className={`rounded-full px-4 py-2 text-sm font-bold transition ${
-              mes
-                ? "bg-gradient-to-r from-sky-500 to-cyan-400 text-[#050d1f]"
-                : "border border-white/20 bg-transparent hover:bg-white/10"
-            }`}
-          >
-            <option value="">Filtrar por mês</option>
-            {ultimosMeses().map((m) => (
-              <option key={m.valor} value={m.valor}>
-                {m.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
 
       {tela === "geral" && (
         <div className="mt-6 grid gap-4">
@@ -571,27 +608,6 @@ function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () 
                 <p className="mt-1 text-sm text-slate-300">{card.label}</p>
               </div>
             ))}
-          </section>
-          <section className="grid gap-4 sm:grid-cols-3">
-            <div className={cardClass}>
-              <CalendarDays className="h-6 w-6 text-cyan-300" />
-              <p className="mt-3 text-2xl font-black">
-                {visitasHoje} hoje · {visitasOntem} ontem
-              </p>
-              <p className="mt-1 text-sm text-slate-300">Visitas por dia</p>
-            </div>
-            <div className={cardClass}>
-              <BarChart3 className="h-6 w-6 text-cyan-300" />
-              <p className="mt-3 text-2xl font-black">{mediaDia} por dia</p>
-              <p className="mt-1 text-sm text-slate-300">Média de visitas no período</p>
-            </div>
-            <div className={cardClass}>
-              <TrendingUp className="h-6 w-6 text-cyan-300" />
-              <p className="mt-3 text-2xl font-black">
-                {melhorDia.label} · {melhorDia.visitas} visitas
-              </p>
-              <p className="mt-1 text-sm text-slate-300">Melhor dia dos últimos 14</p>
-            </div>
           </section>
           {grafico}
           {tabelaServicos}
@@ -706,29 +722,21 @@ function Dashboard({ session, onLogout }: { session: PanelSession; onLogout: () 
             <form onSubmit={onAddConversion} className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <label className="grid gap-1.5 text-sm font-bold">
                 Data
-                <input
-                  type="date"
-                  value={convData}
-                  onChange={(e) => setConvData(e.target.value)}
-                  className={inputClass}
-                />
+                <ModernDate value={convData} onChange={setConvData} ariaLabel="Data da conversão" />
               </label>
               <label className="grid gap-1.5 text-sm font-bold">
                 Serviço
-                <select
+                <ModernSelect
                   value={convServico}
-                  onChange={(e) => setConvServico(e.target.value)}
-                  className={inputClass}
-                >
-                  <option value="">Escolha o serviço</option>
-                  {services.map((service) => (
-                    <option key={service.slug} value={service.title}>
-                      {service.title}
-                    </option>
-                  ))}
-                  <option value="Página principal">Página principal</option>
-                  <option value="Outro">Outro</option>
-                </select>
+                  onChange={setConvServico}
+                  placeholder="Escolha o serviço"
+                  ariaLabel="Serviço da conversão"
+                  options={[
+                    ...services.map((service) => ({ value: service.title, label: service.title })),
+                    { value: "Página principal", label: "Página principal" },
+                    { value: "Outro", label: "Outro" },
+                  ]}
+                />
               </label>
               <label className="grid gap-1.5 text-sm font-bold">
                 Quantidade
@@ -1067,4 +1075,114 @@ function ultimosMeses() {
     meses.push({ valor, label: label.charAt(0).toUpperCase() + label.slice(1) });
   }
   return meses;
+}
+
+
+function GraficoLinha({
+  dias,
+  max,
+  area,
+}: {
+  dias: { label: string; visitas: number; conversoes: number }[];
+  max: number;
+  area: boolean;
+}) {
+  const largura = 720;
+  const altura = 220;
+  const margem = 28;
+  const passo = dias.length > 1 ? (largura - margem * 2) / (dias.length - 1) : 0;
+  const ponto = (valor: number, i: number) =>
+    `${margem + i * passo},${altura - margem - (valor / max) * (altura - margem * 2)}`;
+  const linhaVisitas = dias.map((d, i) => ponto(d.visitas, i)).join(" ");
+  const linhaConversoes = dias.map((d, i) => ponto(d.conversoes, i)).join(" ");
+  const areaVisitas = `${margem},${altura - margem} ${linhaVisitas} ${margem + (dias.length - 1) * passo},${altura - margem}`;
+  const areaConversoes = `${margem},${altura - margem} ${linhaConversoes} ${margem + (dias.length - 1) * passo},${altura - margem}`;
+  return (
+    <div className="mt-6">
+      <svg viewBox={`0 0 ${largura} ${altura}`} className="w-full" role="img" aria-label="Gráfico de visitas e conversões">
+        {[0.25, 0.5, 0.75, 1].map((f) => (
+          <line
+            key={f}
+            x1={margem}
+            x2={largura - margem}
+            y1={altura - margem - f * (altura - margem * 2)}
+            y2={altura - margem - f * (altura - margem * 2)}
+            stroke="rgba(255,255,255,0.08)"
+            strokeDasharray="4 6"
+          />
+        ))}
+        {area && <polygon points={areaVisitas} fill="rgba(34,211,238,0.18)" />}
+        {area && <polygon points={areaConversoes} fill="rgba(52,211,153,0.18)" />}
+        <polyline points={linhaVisitas} fill="none" stroke="#22d3ee" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+        <polyline points={linhaConversoes} fill="none" stroke="#34d399" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+        {dias.map((d, i) => (
+          <g key={d.label}>
+            <circle cx={margem + i * passo} cy={altura - margem - (d.visitas / max) * (altura - margem * 2)} r="4" fill="#22d3ee">
+              <title>{`${d.label}: ${d.visitas} visitas`}</title>
+            </circle>
+            <circle cx={margem + i * passo} cy={altura - margem - (d.conversoes / max) * (altura - margem * 2)} r="4" fill="#34d399">
+              <title>{`${d.label}: ${d.conversoes} conversões`}</title>
+            </circle>
+          </g>
+        ))}
+      </svg>
+      <div className="flex justify-between text-[10px] font-bold text-slate-400">
+        <span>{dias[0]?.label}</span>
+        <span>{dias[Math.floor(dias.length / 2)]?.label}</span>
+        <span>{dias[dias.length - 1]?.label}</span>
+      </div>
+    </div>
+  );
+}
+
+function GraficoRosca({ itens }: { itens: [string, { visitas: number; conversoes: number }][] }) {
+  const cores = ["#22d3ee", "#38bdf8", "#34d399", "#a78bfa", "#f472b6", "#fbbf24", "#60a5fa", "#2dd4bf", "#fb7185", "#94a3b8", "#e879f9"];
+  const total = itens.reduce((soma, [, row]) => soma + row.visitas, 0);
+  if (total === 0) {
+    return <p className="mt-6 text-sm text-slate-300">Ainda sem visitas no período para montar a rosca.</p>;
+  }
+  let acumulado = 0;
+  const raio = 80;
+  const circunferencia = 2 * Math.PI * raio;
+  return (
+    <div className="mt-6 flex flex-col items-center gap-6 sm:flex-row sm:justify-center">
+      <svg viewBox="0 0 220 220" className="h-56 w-56 shrink-0 -rotate-90" role="img" aria-label="Visitas por serviço">
+        <circle cx="110" cy="110" r={raio} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="34" />
+        {itens.map(([nome, row], i) => {
+          const fracao = row.visitas / total;
+          const inicio = acumulado;
+          acumulado += fracao;
+          return (
+            <circle
+              key={nome}
+              cx="110"
+              cy="110"
+              r={raio}
+              fill="none"
+              stroke={cores[i % cores.length]}
+              strokeWidth="34"
+              strokeDasharray={`${fracao * circunferencia} ${circunferencia}`}
+              strokeDashoffset={-inicio * circunferencia}
+            >
+              <title>{`${nome}: ${row.visitas} visitas`}</title>
+            </circle>
+          );
+        })}
+      </svg>
+      <ul className="grid gap-2 text-sm">
+        {itens.map(([nome, row], i) => (
+          <li key={nome} className="flex items-center gap-2.5">
+            <span
+              className="h-3 w-3 shrink-0 rounded-full"
+              style={{ backgroundColor: cores[i % cores.length] }}
+            />
+            <span className="font-bold">{nome}</span>
+            <span className="text-slate-300">
+              {row.visitas} visitas · {Math.round((row.visitas / total) * 100)}%
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
