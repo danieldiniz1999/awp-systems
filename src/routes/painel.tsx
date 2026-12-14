@@ -169,9 +169,12 @@ function detalhesLead(lead: Lead): [string, string][] {
     ["Telefone", formatarTelefone(lead.telefone)],
     ["Segmento", lead.segmento],
   ];
-  if (extras.get("Empresa")) linhas.push(["Empresa", extras.get("Empresa")!]);
-  if (extras.get("Cidade")) linhas.push(["Cidade", extras.get("Cidade")!]);
-  if (extras.get("Mensagem")) linhas.push(["O que a pessoa precisa", extras.get("Mensagem")!]);
+  const empresa = lead.empresa || extras.get("Empresa");
+  const cidade = lead.cidade || extras.get("Cidade");
+  const mensagem = lead.mensagem || extras.get("Mensagem");
+  if (empresa) linhas.push(["Empresa", empresa]);
+  if (cidade) linhas.push(["Cidade", cidade]);
+  if (mensagem) linhas.push(["O que a pessoa precisa", mensagem]);
   linhas.push(["Página de onde veio", pagina]);
   return linhas;
 }

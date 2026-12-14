@@ -15,6 +15,9 @@ export type Lead = {
   nome: string;
   telefone: string;
   segmento: string;
+  empresa: string | null;
+  cidade: string | null;
+  mensagem: string | null;
   origem: string | null;
   created_at: string;
 };
@@ -113,7 +116,7 @@ export function fetchEvents(token: string) {
 
 export function fetchLeads(token: string) {
   return selectRows<Lead>(
-    "leads?select=id,nome,telefone,segmento,origem,created_at&order=created_at.desc&limit=500",
+    "leads?select=id,nome,telefone,segmento,empresa,cidade,mensagem,origem,created_at&order=created_at.desc&limit=500",
     token,
   );
 }

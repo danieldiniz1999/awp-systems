@@ -29,18 +29,14 @@ export function LeadForm({ defaultSegmento }: { defaultSegmento?: string }) {
     setErro("");
     setStatus("sending");
     try {
-      const limpar = (valor: string, max: number) =>
-        valor.replace(/[|\r\n]+/g, " ").trim().slice(0, max);
-      const extras = [
-        empresa.trim() && `Empresa: ${limpar(empresa, 80)}`,
-        cidade.trim() && `Cidade: ${limpar(cidade, 60)}`,
-        mensagem.trim() && `Mensagem: ${limpar(mensagem, 300)}`,
-      ].filter(Boolean);
       await insertRow("leads", {
         nome: nome.trim(),
         telefone: digits,
         segmento,
-        origem: [window.location.pathname, ...extras].join(" | "),
+        empresa: empresa.trim().slice(0, 80) || null,
+        cidade: cidade.trim().slice(0, 60) || null,
+        mensagem: mensagem.trim().slice(0, 300) || null,
+        origem: window.location.pathname,
       });
       trackConversion("formulario", segmento);
       setStatus("done");
