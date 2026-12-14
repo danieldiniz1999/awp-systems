@@ -118,7 +118,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Padaria", "Restaurante", "Mercado", "Loja", "Lanchonete", "Self-service"],
     faqIndexes: [0, 11],
     ctaLabel: "Quero o PDV para o meu comércio",
-    whatsappMessage: "Olá! Vi o site e quero o PDV para o meu comércio.",
+    whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no PDV para o meu comércio.\n\nQuero entender como funciona a frente de caixa, o controle de estoque e o fechamento do dia, e como fica o investimento. Pode me passar mais informações?",
   },
   {
     slug: "projetos-com-ia",
@@ -168,7 +168,7 @@ export const services: ServiceDetail[] = [
     ],
     faqIndexes: [9],
     ctaLabel: "Quero um projeto com IA",
-    whatsappMessage: "Olá! Vi o site e quero saber mais sobre projetos com IA.",
+    whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse em um projeto com IA para a minha empresa.\n\nQuero entender o que dá para automatizar no meu caso, como funciona a implantação e como fica o investimento. Pode me passar mais informações?",
   },
   {
     slug: "redes",
@@ -220,7 +220,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Loja", "Restaurante", "Clínica", "Escritório"],
     faqIndexes: [8],
     ctaLabel: "Quero organizar a rede da minha empresa",
-    whatsappMessage: "Olá! Vi o site e quero organizar a rede da minha empresa.",
+    whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no serviço de redes para a minha empresa.\n\nQuero organizar a rede e o wi-fi, deixar tudo estável e seguro, e entender como funciona o atendimento e o investimento. Pode me passar mais informações?",
   },
   {
     slug: "sistema-para-bar-e-jantinha",
@@ -272,7 +272,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Bar", "Jantinha", "Restaurante", "Espetinho"],
     faqIndexes: [1],
     ctaLabel: "Quero o sistema para o meu bar",
-    whatsappMessage: "Olá! Vi o site e quero o sistema para o meu bar.",
+    whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no sistema para bar e jantinha.\n\nQuero entender como funcionam as comandas, o controle das mesas, a cozinha e o caixa, e como fica o investimento. Pode me passar mais informações?",
   },
   {
     slug: "sistema-para-clinica",
@@ -323,7 +323,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Clínica", "Consultório"],
     faqIndexes: [5],
     ctaLabel: "Quero o sistema para a minha clínica",
-    whatsappMessage: "Olá! Vi o site e quero o sistema para a minha clínica.",
+    whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no sistema para a minha clínica.\n\nQuero entender como funcionam a agenda, o cadastro de pacientes e os lembretes de consulta, e como fica o investimento. Pode me passar mais informações?",
   },
   {
     slug: "sistema-para-comercio",
@@ -375,7 +375,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Loja", "Mercado", "Variedades"],
     faqIndexes: [6],
     ctaLabel: "Quero o sistema para o meu comércio",
-    whatsappMessage: "Olá! Vi o site e quero o sistema para o meu comércio.",
+    whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no sistema para o meu comércio.\n\nQuero entender como funcionam as vendas, o controle de estoque e o financeiro, e como fica o investimento. Pode me passar mais informações?",
   },
   {
     slug: "sistema-para-lanchonete",
@@ -427,7 +427,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Lanchonete", "Hamburgueria", "Cafeteria"],
     faqIndexes: [2],
     ctaLabel: "Quero o sistema para a minha lanchonete",
-    whatsappMessage: "Olá! Vi o site e quero o sistema para a minha lanchonete.",
+    whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no sistema para a minha lanchonete.\n\nQuero entender como funcionam os pedidos no balcão e no delivery, a cozinha e o caixa, e como fica o investimento. Pode me passar mais informações?",
   },
   {
     slug: "sistema-para-panificadora",
@@ -497,7 +497,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Panificadora", "Padaria", "Confeitaria"],
     faqIndexes: [3],
     ctaLabel: "Quero o sistema para a minha panificadora",
-    whatsappMessage: "Olá! Vi o site e quero o sistema para a minha panificadora.",
+    whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no sistema para a minha panificadora.\n\nQuero entender como funcionam a produção, o controle de estoque e o caixa, e como fica o investimento. Pode me passar mais informações?",
   },
   {
     slug: "sistema-para-restaurante",
@@ -572,7 +572,7 @@ export const services: ServiceDetail[] = [
     },
     faqIndexes: [4],
     ctaLabel: "Quero o sistema para o meu restaurante",
-    whatsappMessage: "Olá! Vi o site e quero o sistema para o meu restaurante.",
+    whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no sistema para o meu restaurante.\n\nQuero entender como funcionam as mesas, as comandas, a cozinha e o delivery, e como fica o investimento. Pode me passar mais informações?",
   },
   {
     slug: "suporte-de-ti",
@@ -614,7 +614,7 @@ export const services: ServiceDetail[] = [
     ],
     faqIndexes: [7],
     ctaLabel: "Preciso de suporte de T.I",
-    whatsappMessage: "Olá! Vi o site e quero saber mais sobre o suporte de T.I.",
+    whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no suporte de T.I para a minha empresa.\n\nQuero entender como funciona o atendimento, o que está incluso no suporte aos computadores e à rede, e como fica o investimento. Pode me passar mais informações?",
   },
 ];
 

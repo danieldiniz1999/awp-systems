@@ -6,7 +6,7 @@ import { getService } from "./services";
 export const WHATSAPP_NUMBER = "5562993415011";
 export const WHATSAPP_LABEL = "(62) 99341-5011";
 export const WHATSAPP_GENERIC_MESSAGE =
-  "Olá! Vi o site da AWP Systems e quero saber mais sobre os sistemas de vocês.";
+  "Olá! Vi o site da AWP Systems e quero saber mais sobre os sistemas de vocês.\n\nPode me passar mais informações sobre como funciona e como fica o investimento para o meu negócio?";
 
 /** Link do WhatsApp já com a mensagem pronta, a pessoa só toca em enviar. */
 export function whatsappLink(message: string = WHATSAPP_GENERIC_MESSAGE) {
