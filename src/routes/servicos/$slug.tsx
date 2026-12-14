@@ -2,7 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import { getService, homeFaqs, services } from "../../lib/services";
-import { useReveal, WHATSAPP, WHATSAPP_LABEL } from "../../lib/site";
+import { trackConversion, useReveal, whatsappLink, WHATSAPP_LABEL } from "../../lib/site";
+import { LeadForm } from "../../components/LeadForm";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { FloatingWhatsApp } from "../../components/FloatingWhatsApp";
@@ -119,7 +120,8 @@ function ServiceDetailPage() {
               ))}
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href={WHATSAPP}
+                  href={whatsappLink(service.whatsappMessage)}
+                  onClick={() => trackConversion("whatsapp", service.title)}
                   target="_blank"
                   rel="noreferrer"
                   className="btn-glow shine relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 text-sm font-bold text-[#050d1f] sm:w-auto sm:text-base"
@@ -208,7 +210,8 @@ function ServiceDetailPage() {
               serviço na sua operação.
             </p>
             <a
-              href={WHATSAPP}
+              href={whatsappLink(service.whatsappMessage)}
+                  onClick={() => trackConversion("whatsapp", service.title)}
               target="_blank"
               rel="noreferrer"
               className="btn-glow shine relative mt-5 inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-white px-7 py-3 text-sm font-black text-[#050d1f] sm:w-auto sm:text-base"
@@ -375,7 +378,8 @@ function ServiceDetailPage() {
               Systems entende o seu fluxo e mostra o melhor caminho.
             </p>
             <a
-              href={WHATSAPP}
+              href={whatsappLink(service.whatsappMessage)}
+                  onClick={() => trackConversion("whatsapp", service.title)}
               target="_blank"
               rel="noreferrer"
               className="btn-glow shine relative mt-6 inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-white px-7 py-3 text-sm font-black text-[#050d1f] sm:w-auto sm:text-base"
@@ -383,6 +387,7 @@ function ServiceDetailPage() {
               <WhatsAppIcon className="h-6 w-6" /> {WHATSAPP_LABEL}
             </a>
             <p className="mt-4 text-sm text-white">WhatsApp da AWP Systems: {WHATSAPP_LABEL}</p>
+            <LeadForm defaultSegmento={service.title} />
           </div>
         </section>
 

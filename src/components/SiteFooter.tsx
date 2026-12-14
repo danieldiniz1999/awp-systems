@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { services } from "../lib/services";
-import { WHATSAPP, WHATSAPP_LABEL } from "../lib/site";
+import { trackConversion, WHATSAPP, WHATSAPP_LABEL } from "../lib/site";
 
 export function SiteFooter() {
   return (
@@ -34,6 +34,7 @@ export function SiteFooter() {
           <p className="mt-4 text-slate-400">WhatsApp</p>
           <a
             href={WHATSAPP}
+            onClick={() => trackConversion("whatsapp")}
             target="_blank"
             rel="noreferrer"
             className="mt-1 inline-block text-base font-bold text-cyan-300 hover:text-cyan-200"

@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { services } from "../lib/services";
-import { WHATSAPP } from "../lib/site";
+import { trackConversion, WHATSAPP } from "../lib/site";
 
 const anchorItems = [
   { label: "A empresa", hash: "empresa" },
@@ -115,6 +115,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <a
             href={WHATSAPP}
+            onClick={() => trackConversion("whatsapp")}
             target="_blank"
             rel="noreferrer"
             className="btn-glow shine relative hidden overflow-hidden rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-5 py-2.5 text-sm font-bold text-[#050d1f] sm:inline-flex"

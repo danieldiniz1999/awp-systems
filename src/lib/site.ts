@@ -1,8 +1,49 @@
 import { useEffect } from "react";
 import { useLocation } from "@tanstack/react-router";
+import { insertRow } from "./supabase";
+import { getService } from "./services";
 
-export const WHATSAPP = "https://wa.me/5562993415011";
+export const WHATSAPP_NUMBER = "5562993415011";
 export const WHATSAPP_LABEL = "(62) 99341-5011";
+export const WHATSAPP_GENERIC_MESSAGE =
+  "Olá! Vi o site da AWP Systems e quero saber mais sobre os sistemas de vocês.";
+
+/** Link do WhatsApp já com a mensagem pronta, a pessoa só toca em enviar. */
+export function whatsappLink(message: string = WHATSAPP_GENERIC_MESSAGE) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export const WHATSAPP = whatsappLink();
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+/**
+ * Registra clique no WhatsApp e envio de formulário no analytics próprio
+ * (tabela events) e avisa o pixel do Meta e a tag do Google, se estiverem
+ * configurados no painel. Nunca trava a navegação: se falhar, segue o clique.
+ */
+export function trackConversion(tipo: "whatsapp" | "formulario", servico?: string | null) {
+  try {
+    const pagina = window.location.pathname;
+    const slug = pagina.match(/^\/servicos\/([^/]+)/)?.[1];
+    const nomeServico = servico ?? (slug ? (getService(slug)?.title ?? null) : null);
+    void insertRow("events", { tipo, pagina, servico: nomeServico }).catch(() => {});
+    if (tipo === "whatsapp") {
+      window.fbq?.("track", "Contact", { content_name: nomeServico ?? "Site" });
+      window.gtag?.("event", "click_whatsapp", { servico: nomeServico ?? "Site" });
+    } else {
+      window.fbq?.("track", "Lead", { content_name: nomeServico ?? "Site" });
+      window.gtag?.("event", "generate_lead", { servico: nomeServico ?? "Site" });
+    }
+  } catch {
+    // analytics nunca pode quebrar o clique
+  }
+}
 
 /**
  * Liga a animação de entrada dos elementos com a classe .reveal.

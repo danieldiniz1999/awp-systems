@@ -65,6 +65,7 @@ export type ServiceDetail = {
   figure?: { image: string; alt: string; caption: string };
   faqIndexes: number[];
   ctaLabel: string;
+  whatsappMessage: string;
 };
 
 export const services: ServiceDetail[] = [
@@ -117,6 +118,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Padaria", "Restaurante", "Mercado", "Loja", "Lanchonete", "Self-service"],
     faqIndexes: [0, 11],
     ctaLabel: "Quero o PDV para o meu comércio",
+    whatsappMessage: "Olá! Vi o site e quero o PDV para o meu comércio.",
   },
   {
     slug: "projetos-com-ia",
@@ -166,6 +168,7 @@ export const services: ServiceDetail[] = [
     ],
     faqIndexes: [9],
     ctaLabel: "Quero um projeto com IA",
+    whatsappMessage: "Olá! Vi o site e quero saber mais sobre projetos com IA.",
   },
   {
     slug: "redes",
@@ -217,6 +220,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Loja", "Restaurante", "Clínica", "Escritório"],
     faqIndexes: [8],
     ctaLabel: "Quero organizar a rede da minha empresa",
+    whatsappMessage: "Olá! Vi o site e quero organizar a rede da minha empresa.",
   },
   {
     slug: "sistema-para-bar-e-jantinha",
@@ -268,6 +272,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Bar", "Jantinha", "Restaurante", "Espetinho"],
     faqIndexes: [1],
     ctaLabel: "Quero o sistema para o meu bar",
+    whatsappMessage: "Olá! Vi o site e quero o sistema para o meu bar.",
   },
   {
     slug: "sistema-para-clinica",
@@ -318,6 +323,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Clínica", "Consultório"],
     faqIndexes: [5],
     ctaLabel: "Quero o sistema para a minha clínica",
+    whatsappMessage: "Olá! Vi o site e quero o sistema para a minha clínica.",
   },
   {
     slug: "sistema-para-comercio",
@@ -369,6 +375,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Loja", "Mercado", "Variedades"],
     faqIndexes: [6],
     ctaLabel: "Quero o sistema para o meu comércio",
+    whatsappMessage: "Olá! Vi o site e quero o sistema para o meu comércio.",
   },
   {
     slug: "sistema-para-lanchonete",
@@ -420,6 +427,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Lanchonete", "Hamburgueria", "Cafeteria"],
     faqIndexes: [2],
     ctaLabel: "Quero o sistema para a minha lanchonete",
+    whatsappMessage: "Olá! Vi o site e quero o sistema para a minha lanchonete.",
   },
   {
     slug: "sistema-para-panificadora",
@@ -489,6 +497,7 @@ export const services: ServiceDetail[] = [
     audiences: ["Panificadora", "Padaria", "Confeitaria"],
     faqIndexes: [3],
     ctaLabel: "Quero o sistema para a minha panificadora",
+    whatsappMessage: "Olá! Vi o site e quero o sistema para a minha panificadora.",
   },
   {
     slug: "sistema-para-restaurante",
@@ -563,6 +572,7 @@ export const services: ServiceDetail[] = [
     },
     faqIndexes: [4],
     ctaLabel: "Quero o sistema para o meu restaurante",
+    whatsappMessage: "Olá! Vi o site e quero o sistema para o meu restaurante.",
   },
   {
     slug: "suporte-de-ti",
@@ -604,6 +614,7 @@ export const services: ServiceDetail[] = [
     ],
     faqIndexes: [7],
     ctaLabel: "Preciso de suporte de T.I",
+    whatsappMessage: "Olá! Vi o site e quero saber mais sobre o suporte de T.I.",
   },
 ];
 
