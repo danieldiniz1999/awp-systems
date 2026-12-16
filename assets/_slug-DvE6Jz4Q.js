@@ -1,0 +1,1 @@
+import{t as e}from"./_slug-BMD6ff9h.js";export{e as notFoundComponent};
