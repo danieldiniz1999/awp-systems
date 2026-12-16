@@ -13,6 +13,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { homeFaqs, services } from "../lib/services";
+import { faqJsonLd, organizationJsonLd, websiteJsonLd } from "../lib/seo";
 import { trackConversion, useReveal, WHATSAPP, WHATSAPP_LABEL } from "../lib/site";
 import { LeadForm } from "../components/LeadForm";
 import { SiteHeader } from "../components/SiteHeader";
@@ -24,17 +25,17 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "AWP Systems, software, PDV e T.I para o seu comércio" },
+      { title: "Sistema para Restaurante, Lanchonete, Panificadora e Comércio | AWP Systems" },
       {
         name: "description",
         content:
-          "AWP Systems: sistemas para bar e jantinha, lanchonete, panificadora, restaurante, clínica e comércio, com PDV, suporte de T.I, redes e projetos com IA.",
+          "AWP Systems: sistema para restaurante, lanchonete, bar, panificadora, clínica e comércio, com PDV rápido, suporte de T.I, redes e projetos com IA. Peça informações no WhatsApp.",
       },
-      { property: "og:title", content: "AWP Systems, software, PDV e T.I para o seu comércio" },
+      { property: "og:title", content: "Sistema para Restaurante, Lanchonete, Panificadora e Comércio | AWP Systems" },
       {
         property: "og:description",
         content:
-          "Sistemas para bar, lanchonete, panificadora, restaurante, clínica e comércio, com PDV, suporte de T.I, redes e projetos com IA.",
+          "AWP Systems: sistema para restaurante, lanchonete, bar, panificadora, clínica e comércio, com PDV rápido, suporte de T.I, redes e projetos com IA. Peça informações no WhatsApp.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://awpsistemas.com.br/" },
@@ -42,6 +43,11 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: "https://awpsistemas.com.br/videos/hero-poster.jpg" },
     ],
     links: [{ rel: "canonical", href: "https://awpsistemas.com.br/" }],
+    scripts: [
+      organizationJsonLd(),
+      websiteJsonLd(),
+      faqJsonLd([0, 1, 2, 4, 13, 15, 25, 12].map((index) => homeFaqs[index])),
+    ],
   }),
 });
 
@@ -80,7 +86,7 @@ const testimonials = [
 
 // Só as dúvidas gerais ficam na principal. As dúvidas de cada serviço
 // estão na página do serviço, pelos índices do homeFaqs em lib/services.
-const faqs = [0, 7, 10, 12]
+const faqs = [0, 1, 2, 4, 13, 15, 25, 12]
   .map((index) => homeFaqs[index])
   .filter((faq): faq is (typeof homeFaqs)[number] => faq !== undefined);
 
@@ -122,7 +128,7 @@ function Index() {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#050d1f]/95 via-[#050d1f]/75 to-[#050d1f]/35" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050d1f] via-transparent to-[#050d1f]/40" />

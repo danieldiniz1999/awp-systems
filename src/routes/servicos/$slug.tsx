@@ -2,6 +2,12 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import { getService, homeFaqs, services } from "../../lib/services";
+import {
+  breadcrumbJsonLd,
+  organizationJsonLd,
+  serviceFaqJsonLd,
+  serviceJsonLd,
+} from "../../lib/seo";
 import { trackConversion, useReveal, whatsappLink, WHATSAPP_LABEL } from "../../lib/site";
 import { LeadForm } from "../../components/LeadForm";
 import { SiteHeader } from "../../components/SiteHeader";
@@ -17,11 +23,9 @@ export const Route = createFileRoute("/servicos/$slug")({
   },
   head: ({ params }) => {
     const service = getService(params.slug);
-    const title = service
-      ? `${service.title} | AWP Systems`
-      : "Serviço | AWP Systems";
+    const title = service ? service.seoTitle : "Serviços | AWP Systems";
     const description = service
-      ? service.text
+      ? service.seoDescription
       : "Serviços da AWP Systems: sistemas para bar, lanchonete, panificadora, restaurante, clínica e comércio, PDV, suporte de T.I, redes e projetos com IA.";
     const url = `https://awpsistemas.com.br/servicos/${params.slug}`;
     const image = service ? `https://awpsistemas.com.br${service.image}` : undefined;
@@ -41,6 +45,14 @@ export const Route = createFileRoute("/servicos/$slug")({
           : []),
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: service
+        ? [
+            organizationJsonLd(),
+            serviceJsonLd(service),
+            breadcrumbJsonLd(service),
+            serviceFaqJsonLd(service),
+          ]
+        : [],
     };
   },
 });

@@ -64,6 +64,8 @@ export type ServiceDetail = {
   audiences?: string[];
   figure?: { image: string; alt: string; caption: string };
   faqIndexes: number[];
+  seoTitle: string;
+  seoDescription: string;
   ctaLabel: string;
   whatsappMessage: string;
 };
@@ -116,9 +118,12 @@ export const services: ServiceDetail[] = [
       },
     ],
     audiences: ["Padaria", "Restaurante", "Mercado", "Loja", "Lanchonete", "Self-service"],
-    faqIndexes: [0, 11],
+    faqIndexes: [0, 11, 18, 25],
     ctaLabel: "Quero o PDV para o meu comércio",
     whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no PDV para o meu comércio.\n\nQuero entender como funciona a frente de caixa, o controle de estoque e o fechamento do dia, e como fica o investimento. Pode me passar mais informações?",
+    seoTitle: "Sistema PDV para Comércio: Frente de Caixa Rápida | AWP Systems",
+    seoDescription:
+      "Sistema PDV para loja, mercado, restaurante e lanchonete: frente de caixa simples para a equipe, controle de vendas organizado e fechamento do dia sem erro. Fale no WhatsApp.",
   },
   {
     slug: "projetos-com-ia",
@@ -166,9 +171,12 @@ export const services: ServiceDetail[] = [
         text: "A imagem vira informação organizada, para a equipe saber o que está acontecendo sem ir até o lugar.",
       },
     ],
-    faqIndexes: [9],
+    faqIndexes: [9, 24, 16],
     ctaLabel: "Quero um projeto com IA",
     whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse em um projeto com IA para a minha empresa.\n\nQuero entender o que dá para automatizar no meu caso, como funciona a implantação e como fica o investimento. Pode me passar mais informações?",
+    seoTitle: "Projetos com IA e Visão Computacional para Empresas | AWP Systems",
+    seoDescription:
+      "Projetos com inteligência artificial e visão computacional sob medida: detecção, contagem e leitura de cena pelas câmeras da sua operação. Fale com a AWP Systems no WhatsApp.",
   },
   {
     slug: "redes",
@@ -218,9 +226,12 @@ export const services: ServiceDetail[] = [
       },
     ],
     audiences: ["Loja", "Restaurante", "Clínica", "Escritório"],
-    faqIndexes: [8],
+    faqIndexes: [8, 23, 16],
     ctaLabel: "Quero organizar a rede da minha empresa",
     whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no serviço de redes para a minha empresa.\n\nQuero organizar a rede e o wi-fi, deixar tudo estável e seguro, e entender como funciona o atendimento e o investimento. Pode me passar mais informações?",
+    seoTitle: "Redes e Wi-Fi para Empresas: Cabeamento e Sinal Estável | AWP Systems",
+    seoDescription:
+      "Serviço de redes para empresas: cabeamento organizado, Wi-Fi alcançando o salão todo e equipamentos ajustados para a internet não cair no movimento. Peça uma avaliação.",
   },
   {
     slug: "sistema-para-bar-e-jantinha",
@@ -270,9 +281,12 @@ export const services: ServiceDetail[] = [
       },
     ],
     audiences: ["Bar", "Jantinha", "Restaurante", "Espetinho"],
-    faqIndexes: [1],
+    faqIndexes: [1, 15, 25],
     ctaLabel: "Quero o sistema para o meu bar",
     whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no sistema para bar e jantinha.\n\nQuero entender como funcionam as comandas, o controle das mesas, a cozinha e o caixa, e como fica o investimento. Pode me passar mais informações?",
+    seoTitle: "Sistema para Bar e Jantinha: Mesas, Comandas e Cozinha | AWP Systems",
+    seoDescription:
+      "Sistema para bar e jantinha com mesas e comandas organizadas: pedido direto para a cozinha, conta fechando no caixa sem erro e fila andando no horário de pico.",
   },
   {
     slug: "sistema-para-clinica",
@@ -321,9 +335,12 @@ export const services: ServiceDetail[] = [
       },
     ],
     audiences: ["Clínica", "Consultório"],
-    faqIndexes: [5],
+    faqIndexes: [5, 21, 16],
     ctaLabel: "Quero o sistema para a minha clínica",
     whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no sistema para a minha clínica.\n\nQuero entender como funcionam a agenda, o cadastro de pacientes e os lembretes de consulta, e como fica o investimento. Pode me passar mais informações?",
+    seoTitle: "Sistema para Clínica: Chamada de Pacientes na TV | AWP Systems",
+    seoDescription:
+      "Sistema para clínica com chamada de pacientes na TV da sala de espera, senha e nome bem visíveis. Recepção organizada, sem gritar nome no corredor. Fale no WhatsApp.",
   },
   {
     slug: "sistema-para-comercio",
@@ -373,9 +390,12 @@ export const services: ServiceDetail[] = [
       },
     ],
     audiences: ["Loja", "Mercado", "Variedades"],
-    faqIndexes: [6],
+    faqIndexes: [6, 18, 25],
     ctaLabel: "Quero o sistema para o meu comércio",
     whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no sistema para o meu comércio.\n\nQuero entender como funcionam as vendas, o controle de estoque e o financeiro, e como fica o investimento. Pode me passar mais informações?",
+    seoTitle: "Sistema para Comércio: PDV, Vendas e Controle de Caixa | AWP Systems",
+    seoDescription:
+      "Sistema de gestão para comércio com PDV rápido, controle de vendas e caixa organizado para loja, mercado e variedades. Operação simples para a equipe. Peça informações.",
   },
   {
     slug: "sistema-para-lanchonete",
@@ -425,9 +445,12 @@ export const services: ServiceDetail[] = [
       },
     ],
     audiences: ["Lanchonete", "Hamburgueria", "Cafeteria"],
-    faqIndexes: [2],
+    faqIndexes: [2, 19, 25],
     ctaLabel: "Quero o sistema para a minha lanchonete",
     whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no sistema para a minha lanchonete.\n\nQuero entender como funcionam os pedidos no balcão e no delivery, a cozinha e o caixa, e como fica o investimento. Pode me passar mais informações?",
+    seoTitle: "Sistema para Lanchonete: Pedidos, Cozinha e Caixa | AWP Systems",
+    seoDescription:
+      "Sistema para lanchonete que agiliza o balcão: pedido direto para a cozinha, lanche saindo rápido e caixa fechando certo, sem fila parada no horário de pico.",
   },
   {
     slug: "sistema-para-panificadora",
@@ -495,9 +518,12 @@ export const services: ServiceDetail[] = [
       },
     ],
     audiences: ["Panificadora", "Padaria", "Confeitaria"],
-    faqIndexes: [3],
+    faqIndexes: [3, 20, 25],
     ctaLabel: "Quero o sistema para a minha panificadora",
     whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no sistema para a minha panificadora.\n\nQuero entender como funcionam a produção, o controle de estoque e o caixa, e como fica o investimento. Pode me passar mais informações?",
+    seoTitle: "Sistema para Panificadora: Balança Integrada ao PDV | AWP Systems",
+    seoDescription:
+      "Sistema para panificadora e padaria com balança integrada ao PDV: pesagem precisa sem digitação manual, atendimento ágil no giro da manhã e caixa confiável.",
   },
   {
     slug: "sistema-para-restaurante",
@@ -570,9 +596,12 @@ export const services: ServiceDetail[] = [
       caption:
         "Balança, PDV e caixa no mesmo fluxo: pesar, vender e fechar sem erro.",
     },
-    faqIndexes: [4],
+    faqIndexes: [4, 15, 25],
     ctaLabel: "Quero o sistema para o meu restaurante",
     whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no sistema para o meu restaurante.\n\nQuero entender como funcionam as mesas, as comandas, a cozinha e o delivery, e como fica o investimento. Pode me passar mais informações?",
+    seoTitle: "Sistema para Restaurante Self-Service: Balança e PDV | AWP Systems",
+    seoDescription:
+      "Sistema para restaurante self-service com balança integrada: prato pesado e valor direto no PDV e no caixa, fila do almoço rápida e fechamento do dia batendo certo.",
   },
   {
     slug: "suporte-de-ti",
@@ -612,9 +641,12 @@ export const services: ServiceDetail[] = [
       { icon: ShieldCheck, label: "Backup e segurança" },
       { icon: Wrench, label: "Suporte remoto" },
     ],
-    faqIndexes: [7],
+    faqIndexes: [7, 22, 16],
     ctaLabel: "Preciso de suporte de T.I",
     whatsappMessage: "Olá! Vi o site da AWP Systems e tenho interesse no suporte de T.I para a minha empresa.\n\nQuero entender como funciona o atendimento, o que está incluso no suporte aos computadores e à rede, e como fica o investimento. Pode me passar mais informações?",
+    seoTitle: "Suporte de T.I para Empresas: Computadores e Rede | AWP Systems",
+    seoDescription:
+      "Suporte de T.I para empresas: computadores, rede e impressoras cuidados para nada parar no meio do movimento, com resposta rápida quando surge imprevisto.",
   },
 ];
 
@@ -674,5 +706,57 @@ export const homeFaqs = [
   {
     q: "Como falo com a AWP Systems para começar?",
     a: "Pelo WhatsApp, no número (62) 99341-5011. Conte o seu segmento, se é restaurante, padaria, loja ou outro comércio, e o que mais trava hoje na sua operação. A equipe entende o seu fluxo e mostra o melhor caminho.",
+  },
+  {
+    q: "O sistema da AWP Systems atende quais segmentos?",
+    a: "Bar e jantinha, lanchonete, panificadora, restaurante self-service, clínica, loja, mercado e variedades. Cada sistema é pensado para a rotina do segmento, do pedido na cozinha ao fechamento do caixa.",
+  },
+  {
+    q: "Preciso trocar meus equipamentos para usar o sistema?",
+    a: "A equipe avalia o que você já tem, como computadores, balança, impressoras e rede, e mostra o melhor caminho para a sua operação. Conte pelo WhatsApp como é o seu comércio hoje.",
+  },
+  {
+    q: "O sistema funciona no horário de pico, com a casa cheia?",
+    a: "Foi feito para isso. Os clientes relatam operação simples para a equipe e sistema que não trava no movimento de fim de semana, com a fila andando e o caixa fechando certo.",
+  },
+  {
+    q: "Como peço uma demonstração ou mais informações?",
+    a: "Pelo WhatsApp, no número (62) 99341-5011, ou pelo formulário no fim desta página. Conte o seu segmento e o que mais trava hoje na operação, que a equipe mostra o melhor caminho.",
+  },
+  {
+    q: "A AWP Systems atende só a minha cidade?",
+    a: "A AWP Systems atende comércios de todo o Brasil. Chame no WhatsApp, conte onde fica o seu negócio e como funciona a sua rotina, que a equipe avalia o atendimento para você.",
+  },
+  {
+    q: "Qual a diferença entre PDV e sistema de gestão?",
+    a: "O PDV é a frente de caixa, onde a venda é registrada e o pagamento entra. O sistema de gestão organiza a operação em volta dele, como pedidos, cozinha, comandas e controle de vendas, para o dia fechar sem desencontro.",
+  },
+  {
+    q: "O sistema para lanchonete ajuda no delivery?",
+    a: "Ele organiza os pedidos do balcão e da entrega no mesmo fluxo da cozinha, para nenhum pedido se perder no movimento e o caixa fechar certo no fim do dia.",
+  },
+  {
+    q: "A balança da panificadora precisa ser trocada?",
+    a: "A equipe avalia a balança que você já usa e como ela conversa com o PDV. A ideia é pesar e o valor cair direto no caixa, sem digitação manual e sem erro de pesagem.",
+  },
+  {
+    q: "O sistema para clínica substitui a recepção?",
+    a: "Não. Ele organiza a chamada: a recepção chama pelo sistema e o paciente vê a senha e o nome na TV da sala de espera, sem gritar nome no corredor e sem confusão de vez.",
+  },
+  {
+    q: "O suporte de T.I atende empresa pequena?",
+    a: "Sim. O suporte cuida de computadores, rede e impressoras de comércios e empresas que não podem parar no meio do movimento, com resposta rápida quando surge um imprevisto.",
+  },
+  {
+    q: "Vocês fazem projeto de rede do zero ou organizam a que já existe?",
+    a: "Os dois. A equipe vê como a rede está hoje, organiza o cabeamento, ajusta o Wi-Fi para alcançar o salão todo e deixa os equipamentos trabalhando juntos, sem a internet cair no movimento.",
+  },
+  {
+    q: "Projeto com IA serve para o meu tipo de empresa?",
+    a: "Se a sua operação tem câmeras e algo que precisa ser enxergado, contado ou acompanhado, vale conversar. A equipe estuda o seu caso e desenvolve a automação sob medida, sem prometer o que não dá para medir.",
+  },
+  {
+    q: "Quanto custa o sistema da AWP Systems?",
+    a: "Depende do segmento e do tamanho da operação. Chame no WhatsApp, conte como é o seu comércio, que a equipe entende o seu fluxo e passa o investimento certo para o seu caso, sem compromisso.",
   },
 ];
